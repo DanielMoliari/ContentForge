@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  PRO
+  TEAM
+}
+
+enum SourceType {
+  YOUTUBE
+  ARTICLE
+  TWITTER
+  TEXT
+}
+
+enum SourceStatus {
+  PENDING
+  EXTRACTING
+  ANALYZING
+  READY
+  FAILED
+}
+
+enum TransformationFormat {
+  LINKEDIN
+  TWITTER
+  NEWSLETTER
+  CAROUSEL
+  SUMMARY
+}
+
+enum TransformationStatus {
+  QUEUED
+  PROCESSING
+  DONE
+  FAILED
+}
+
+enum Tone {
+  PROFESSIONAL
+  CASUAL
+  TECHNICAL
+  STORYTELLING
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  name             String
+  passwordHash     String
+  plan             Plan      @default(FREE)
+  apiKeyEncrypted  String?
+  tokensUsed       Int       @default(0)
+  tokensLimit      Int       @default(50000)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  sources          Source[]
+  templates        Template[]
+  usageLogs        UsageLog[]
+
+  @@index([email])
+}
+
+model Source {
+  id               String       @id @default(cuid())
+  userId           String
+  type             SourceType
+  url              String?
+  rawContent       String?      @db.Text
+  extractedContent Json?
+  analysis         Json?
+  status           SourceStatus @default(PENDING)
+  errorMessage     String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transformations  Transformation[]
+
+  @@index([userId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model Transformation {
+  id           String               @id @default(cuid())
+  sourceId     String
+  format       TransformationFormat
+  tone         Tone                 @default(PROFESSIONAL)
+  content      String?              @db.Text
+  status       TransformationStatus @default(QUEUED)
+  errorMessage String?
+  tokensUsed   Int                  @default(0)
+  model        String?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  source       Source   @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, format, tone])
+  @@index([sourceId])
+  @@index([status])
+}
+
+model Template {
+  id           String               @id @default(cuid())
+  userId       String
+  name         String
+  format       TransformationFormat
+  systemPrompt String               @db.Text
+  toneModifier String?              @db.Text
+  isDefault    Boolean              @default(false)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  user         User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@index([userId, format])
+}
+
+model UsageLog {
+  id         String   @id @default(cuid())
+  userId     String
+  action     String
+  tokensUsed Int      @default(0)
+  model      String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, createdAt(sort: Desc)])
+}

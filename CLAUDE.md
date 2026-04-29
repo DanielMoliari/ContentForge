@@ -21,6 +21,9 @@ ContentForge is a content repurposing platform that transforms any piece of cont
 - Node.js 20+
 - Fastify 4
 - TypeScript 5.4 (strict)
+- Prisma 5 (ORM + migrations)
+- BullMQ 5 (async job queues)
+- ioredis (Redis client)
 - Pino (logging)
 - Zod (validation)
 - JWT (@fastify/jwt)
@@ -28,15 +31,15 @@ ContentForge is a content repurposing platform that transforms any piece of cont
 ### Infra / Services
 - pnpm workspaces (monorepo)
 - PostgreSQL (DATABASE_URL)
-- Redis (REDIS_URL)
-- Anthropic API (primary LLM)
-- OpenAI API (fallback LLM)
+- Redis (REDIS_URL + BullMQ)
+- Anthropic API (primary LLM — claude-sonnet-4-5 / claude-haiku-3-5)
+- OpenAI API (fallback LLM — gpt-4o-mini)
 
 ---
 
 ## Architecture
 
-Monorepo with two packages: `packages/web` (React SPA served by Vite, proxies /api to backend) and `packages/api` (Fastify REST API). Frontend communicates exclusively through /api prefix, allowing the same proxy config in dev and a reverse proxy in production. Shared TypeScript config via `tsconfig.base.json` at root. ESLint and Prettier are configured at root level and inherited by all packages.
+Monorepo with two packages: `packages/web` (React SPA served by Vite, proxies /api to backend) and `packages/api` (Fastify REST API). Content processing runs as an async BullMQ pipeline across three queues: extraction → analysis → generation. LLM calls use an adapter pattern (AnthropicAdapter primary, OpenAIAdapter fallback). Content extractors use a factory pattern (YouTubeExtractor, ArticleExtractor, TwitterExtractor, PlainTextExtractor). Full diagrams in docs/ARCHITECTURE.md.
 
 ---
 
@@ -52,6 +55,12 @@ Monorepo with two packages: `packages/web` (React SPA served by Vite, proxies /a
 - [x] TanStack Query + React Router setup
 - [x] Global CSS with design tokens (card, btn-primary, input, skeleton)
 - [x] .env.example with all required variables
+- [x] Prisma schema (User, Source, Transformation, Template, UsageLog)
+- [x] Database migration SQL (prisma/migrations/20240101000000_init)
+- [x] BullMQ + ioredis added to api dependencies
+- [x] docs/PIPELINE.md — 4-step async pipeline design
+- [x] docs/ARCHITECTURE.md — full system diagram + patterns
+- [x] docs/PROMPTS.md — system prompts for all 5 formats × 4 tones
 
 ---
 
