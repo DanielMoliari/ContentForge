@@ -2,10 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { clsx } from 'clsx'
 
-import api from '@/lib/api'
-import type { SourceType, Tone, TransformationFormat } from '@/types'
+import { useCreateSource } from '@/hooks/useSource'
+import { useToastStore } from '@/stores/toastStore'
+import type { Source, SourceType, Tone, TransformationFormat } from '@/types'
 import { Tabs } from '@/components/ui/Tabs'
 import { Spinner } from '@/components/ui/Spinner'
+import { TransformProgress } from '@/components/ui/TransformProgress'
 
 type InputMode = 'url' | 'text'
 
@@ -29,8 +31,6 @@ const FORMATS: {
   { value: 'SUMMARY', label: 'Summary', icon: '≡', description: 'Concise TL;DR summary' },
 ]
 
-const PROGRESS_STEPS = ['Extracting content…', 'Analyzing…', 'Generating…']
-
 function detectUrlType(url: string): SourceType {
   if (/youtube\.com|youtu\.be/.test(url)) return 'YOUTUBE'
   if (/twitter\.com|x\.com/.test(url)) return 'TWITTER'
@@ -39,6 +39,9 @@ function detectUrlType(url: string): SourceType {
 
 export function NewSourcePage() {
   const navigate = useNavigate()
+  const addToast = useToastStore((s) => s.add)
+  const createSource = useCreateSource()
+
   const [inputMode, setInputMode] = useState<InputMode>('url')
   const [url, setUrl] = useState('')
   const [rawContent, setRawContent] = useState('')
@@ -46,9 +49,7 @@ export function NewSourcePage() {
   const [formats, setFormats] = useState<Set<TransformationFormat>>(
     new Set(['LINKEDIN']),
   )
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [progressStep, setProgressStep] = useState(0)
-  const [error, setError] = useState<string | null>(null)
+  const [createdSource, setCreatedSource] = useState<Source | null>(null)
 
   const detectedType: SourceType =
     inputMode === 'url' ? detectUrlType(url) : 'TEXT'
@@ -74,34 +75,51 @@ export function NewSourcePage() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(null)
-    setIsSubmitting(true)
-    setProgressStep(0)
-
-    const stepInterval = setInterval(() => {
-      setProgressStep((s) => Math.min(s + 1, PROGRESS_STEPS.length - 1))
-    }, 1800)
 
     try {
-      const response = await api.post<{ id: string }>('/sources', {
+      const source = await createSource.mutateAsync({
         type: detectedType,
         ...(inputMode === 'url' ? { url } : { rawContent }),
         tone,
         formats: Array.from(formats),
       })
-      clearInterval(stepInterval)
-      navigate(`/sources/${response.data.id}`)
+      setCreatedSource(source)
     } catch (err) {
-      clearInterval(stepInterval)
-      setError(err instanceof Error ? err.message : 'Failed to create source')
-      setIsSubmitting(false)
+      addToast(
+        err instanceof Error ? err.message : 'Failed to create source',
+        'error',
+      )
     }
   }
 
+  function handleComplete() {
+    if (createdSource) {
+      navigate(`/source/${createdSource.id}`)
+    }
+  }
+
+  const isSubmitting = createSource.isPending
   const canSubmit =
     !isSubmitting &&
     formats.size > 0 &&
     (inputMode === 'url' ? url.trim().length > 0 : rawContent.trim().length > 0)
+
+  // After creation — show progress tracker
+  if (createdSource) {
+    return (
+      <div className="max-w-2xl mx-auto space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold text-zinc-100">Forging content…</h1>
+          <p className="text-sm text-zinc-500 mt-0.5">
+            Sit tight while we extract, analyze, and generate your transformations.
+          </p>
+        </div>
+        <div className="card p-5">
+          <TransformProgress source={createdSource} onComplete={handleComplete} />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
@@ -253,32 +271,6 @@ export function NewSourcePage() {
                 })}
               </div>
             </div>
-
-            {error && (
-              <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
-                {error}
-              </p>
-            )}
-
-            {/* Progress */}
-            {isSubmitting && (
-              <div className="space-y-3 py-2">
-                <div className="flex items-center gap-3">
-                  <Spinner size="sm" />
-                  <span className="text-sm text-amber-400 font-medium">
-                    {PROGRESS_STEPS[progressStep]}
-                  </span>
-                </div>
-                <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-700"
-                    style={{
-                      width: `${((progressStep + 1) / PROGRESS_STEPS.length) * 100}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
 
             <button
               type="submit"

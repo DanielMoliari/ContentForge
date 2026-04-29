@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import api from '@/lib/api'
-import type { Source, SourceStatus, SourceType } from '@/types'
+import { useSources } from '@/hooks/useSource'
 import { Badge } from '@/components/ui/Badge'
+import type { SourceStatus, SourceType } from '@/types'
 
 const typeIcon: Record<SourceType, string> = {
   YOUTUBE: '▶',
@@ -42,30 +41,9 @@ function SkeletonCard() {
 
 export function DashboardPage() {
   const navigate = useNavigate()
-  const [sources, setSources] = useState<Source[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { data, isLoading, error } = useSources()
 
-  useEffect(() => {
-    let cancelled = false
-
-    async function fetchSources() {
-      try {
-        const response = await api.get<Source[]>('/sources')
-        if (!cancelled) setSources(response.data)
-      } catch (err) {
-        if (!cancelled)
-          setError(err instanceof Error ? err.message : 'Failed to load sources')
-      } finally {
-        if (!cancelled) setIsLoading(false)
-      }
-    }
-
-    void fetchSources()
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const sources = data?.data ?? []
 
   return (
     <div className="space-y-6">
@@ -88,7 +66,9 @@ export function DashboardPage() {
 
       {error && (
         <div className="card p-4 border-red-500/20 bg-red-500/5">
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-red-400">
+            {error instanceof Error ? error.message : 'Failed to load sources'}
+          </p>
         </div>
       )}
 
@@ -120,7 +100,7 @@ export function DashboardPage() {
           {sources.map((source) => (
             <button
               key={source.id}
-              onClick={() => navigate(`/sources/${source.id}`)}
+              onClick={() => navigate(`/source/${source.id}`)}
               className="card-hover p-5 text-left space-y-3 w-full"
             >
               <div className="flex items-center justify-between">
