@@ -84,7 +84,7 @@ class ExtractorFactory {
 
 **YouTubeExtractor**
 - Detects `youtube.com/watch?v=` and `youtu.be/` URLs
-- Fetches auto-generated or manual transcript via `youtube-transcript`
+- Fetches auto-captioned or manual transcript via `youtube-transcript`
 - Falls back to video description if no transcript available
 - Stores timestamped segments for potential future chapter extraction
 

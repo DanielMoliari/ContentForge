@@ -29,7 +29,7 @@ export class ArticleExtractor implements IContentExtractor {
       )
     }
 
-    // Try Readability first
+    // Readability mirrors Firefox Reader View — great on article pages, silently fails on SPAs
     try {
       const dom = new JSDOM(html, { url: input.url })
       const reader = new Readability(dom.window.document)
@@ -49,7 +49,7 @@ export class ArticleExtractor implements IContentExtractor {
       }
     } catch { /* fall through to cheerio */ }
 
-    // Fallback: Cheerio
+    // Cheerio fallback strips nav/footer noise and grabs the first substantial block
     const $ = cheerio.load(html)
     $('script, style, nav, footer, header, aside').remove()
     const body = $('article, main, .content, #content, body').first().text()

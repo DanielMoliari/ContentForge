@@ -37,6 +37,7 @@ export class LLMService {
     try {
       return await this.primary.generate(request)
     } catch (err) {
+      // Only fall back on provider-side problems; propagate client errors (bad prompt, etc.)
       if (this.fallback && isRateLimitOrServiceError(err)) {
         return await this.fallback.generate(request)
       }
@@ -49,6 +50,7 @@ export class LLMService {
       yield* this.primary.generateStream(request)
     } catch (err) {
       if (this.fallback && isRateLimitOrServiceError(err)) {
+        // Restart the stream from scratch on the fallback — no partial content to stitch
         yield* this.fallback.generateStream(request)
         return
       }

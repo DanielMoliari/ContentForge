@@ -14,6 +14,7 @@ export interface ContentAnalysis {
 export class ContentAnalyzer {
   async analyze(content: ExtractedContent): Promise<ContentAnalysis> {
     const llm = getLLMService()
+    // 4000 chars is enough for signal; longer inputs just add latency and cost
     const prompt = `Analyze this content and return a JSON object with these fields:
 - mainTopic: string (1 sentence)
 - keyPoints: string[] (3-7 bullet points)
