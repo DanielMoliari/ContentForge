@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentForge — Visual References</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0f; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px 20px; }
+  h1 { text-align: center; font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #f1f5f9; }
+  .subtitle { text-align: center; color: #64748b; margin-bottom: 48px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 40px; max-width: 1600px; margin: 0 auto; }
+  .card { border-radius: 16px; overflow: hidden; border: 1px solid #1e293b; background: #0f172a; }
+  .card-header { padding: 16px 20px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; }
+  .card-num { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #475569; }
+  .card-title { font-size: 15px; font-weight: 600; color: #f1f5f9; }
+  .preview { height: 420px; overflow: hidden; position: relative; }
+  .card-meta { padding: 16px 20px; border-top: 1px solid #1e293b; display: flex; gap: 24px; font-size: 12px; color: #64748b; }
+  .meta-block { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #334155; }
+  .meta-val { color: #94a3b8; font-size: 12px; }
+  .pros-cons { padding: 12px 20px; border-top: 1px solid #1e293b; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; }
+  .pros { color: #4ade80; }
+  .cons { color: #f87171; }
+  .pros-cons p { margin-bottom: 2px; }
+  .swatches { display: flex; gap: 6px; align-items: center; }
+  .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); }
+</style>
+</head>
+<body>
+<h1>ContentForge — Visual References</h1>
+<p class="subtitle">10 design directions · Pick one and we build it</p>
+<div class="grid">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 1. NOTION-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">01</span>
+    <span class="card-title">Notion-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#ffffff"></div>
+      <div class="swatch" style="background:#f7f6f3"></div>
+      <div class="swatch" style="background:#37352f"></div>
+      <div class="swatch" style="background:#2383e2"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#ffffff;height:100%;padding:24px;font-family:'Merriweather',serif;color:#37352f;overflow:hidden;">
+      <!-- Input block -->
+      <div style="max-width:380px;margin:0 auto;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9b9a97;margin-bottom:12px;">Content Input</div>
+        <div style="border:1px solid #e9e9e7;border-radius:6px;padding:12px 14px;background:#f7f6f3;font-family:'Inter',sans-serif;font-size:13px;color:#9b9a97;margin-bottom:8px;">Paste a URL or text…</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="font-family:'Inter',sans-serif;font-size:11px;padding:4px 10px;background:#f7f6f3;border:1px solid #e9e9e7;border-radius:4px;cursor:pointer;color:#37352f;">📝 LinkedIn</div>
+          <div style="font-family:'Inter',sans-serif;font-size:11px;padding:4px 10px;background:#2383e2;border:1px solid #2383e2;border-radius:4px;color:#fff;">🐦 Twitter</div>
+          <div style="font-family:'Inter',sans-serif;font-size:11px;padding:4px 10px;background:#f7f6f3;border:1px solid #e9e9e7;border-radius:4px;color:#37352f;">📧 Newsletter</div>
+          <div style="font-family:'Inter',sans-serif;font-size:11px;padding:4px 10px;background:#f7f6f3;border:1px solid #e9e9e7;border-radius:4px;color:#37352f;">🎠 Carousel</div>
+        </div>
+        <!-- Progress -->
+        <div style="font-family:'Inter',sans-serif;font-size:11px;color:#9b9a97;margin-bottom:4px;">Transforming… 3/5</div>
+        <div style="background:#e9e9e7;border-radius:2px;height:3px;margin-bottom:16px;"><div style="background:#2383e2;height:3px;width:60%;border-radius:2px;"></div></div>
+        <!-- Result preview -->
+        <div style="border:1px solid #e9e9e7;border-radius:6px;overflow:hidden;">
+          <div style="display:flex;border-bottom:1px solid #e9e9e7;">
+            <div style="font-family:'Inter',sans-serif;font-size:11px;padding:8px 14px;background:#fff;border-right:1px solid #e9e9e7;color:#37352f;font-weight:600;">Twitter</div>
+            <div style="font-family:'Inter',sans-serif;font-size:11px;padding:8px 14px;color:#9b9a97;">LinkedIn</div>
+            <div style="font-family:'Inter',sans-serif;font-size:11px;padding:8px 14px;color:#9b9a97;">Newsletter</div>
+          </div>
+          <div style="padding:14px;background:#fff;font-family:'Inter',sans-serif;font-size:12px;color:#37352f;line-height:1.6;">
+            <div style="font-weight:600;margin-bottom:4px;">1/ Most people waste 90% of their content.</div>
+            <div style="color:#787774;">They create once, publish once, and move on. Here's a better system 🧵</div>
+            <div style="margin-top:8px;color:#2383e2;font-size:11px;cursor:pointer;">Copy · Edit · Regenerate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Merriweather + Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#ffffff · #37352f · #2383e2</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Light</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Familiar, trusted feel<br>+ Easy to read<br>+ Great for text-heavy content</div>
+    <div class="cons">- Light mode only<br>- Low excitement<br>- Feels like a tool, not a product</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 2. LINEAR-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">02</span>
+    <span class="card-title">Linear-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#0f0e17"></div>
+      <div class="swatch" style="background:#1a1835"></div>
+      <div class="swatch" style="background:#5b6ad0"></div>
+      <div class="swatch" style="background:#8b9cf7"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#0f0e17;height:100%;padding:24px;font-family:'Inter',sans-serif;color:#e2e0ff;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <div style="font-size:18px;font-weight:600;color:#fff;margin-bottom:4px;letter-spacing:-.02em;">Transform content</div>
+        <div style="font-size:12px;color:#6b6996;margin-bottom:20px;">Paste a URL or drop in text to get started</div>
+        <!-- URL input -->
+        <div style="background:#1a1835;border:1px solid #2d2b52;border-radius:8px;padding:10px 14px;font-size:13px;color:#6b6996;display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b6ad0" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>https://youtube.com/watch?v=…</span>
+        </div>
+        <!-- Format chips -->
+        <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="font-size:11px;padding:5px 12px;background:#1e1c3a;border:1px solid #5b6ad0;border-radius:20px;color:#8b9cf7;">LinkedIn</div>
+          <div style="font-size:11px;padding:5px 12px;background:#1a1835;border:1px solid #2d2b52;border-radius:20px;color:#6b6996;">Twitter</div>
+          <div style="font-size:11px;padding:5px 12px;background:#1a1835;border:1px solid #2d2b52;border-radius:20px;color:#6b6996;">Newsletter</div>
+          <div style="font-size:11px;padding:5px 12px;background:#1a1835;border:1px solid #2d2b52;border-radius:20px;color:#6b6996;">Summary</div>
+        </div>
+        <!-- Progress -->
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#6b6996;margin-bottom:6px;"><span>Generating…</span><span style="color:#8b9cf7;">60%</span></div>
+        <div style="background:#1a1835;border-radius:4px;height:2px;margin-bottom:18px;"><div style="background:linear-gradient(90deg,#5b6ad0,#8b9cf7);height:2px;width:60%;border-radius:4px;"></div></div>
+        <!-- Output card -->
+        <div style="background:#1a1835;border:1px solid #2d2b52;border-radius:10px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:600;color:#8b9cf7;letter-spacing:.04em;text-transform:uppercase;">LinkedIn</span>
+            <span style="font-size:10px;color:#6b6996;">Professional tone</span>
+          </div>
+          <div style="font-size:12px;color:#c4c2e8;line-height:1.65;">Most teams create content once and move on. The smartest ones build a repurposing system that turns every long-form piece into 10 touchpoints...</div>
+          <div style="display:flex;gap:12px;margin-top:10px;font-size:11px;color:#5b6ad0;">
+            <span style="cursor:pointer;">Copy</span>
+            <span style="cursor:pointer;">Edit</span>
+            <span style="cursor:pointer;">↺ Retry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#0f0e17 · #5b6ad0 · #8b9cf7</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Premium, modern feel<br>+ Great dark mode<br>+ Trusted by devs</div>
+    <div class="cons">- Very "dev tool" energy<br>- Violet may feel cold<br>- Competitive with Linear brand</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 3. STRIPE-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">03</span>
+    <span class="card-title">Stripe-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#f6f9fc"></div>
+      <div class="swatch" style="background:#635bff"></div>
+      <div class="swatch" style="background:#0a2540"></div>
+      <div class="swatch" style="background:#00d4ff"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:linear-gradient(135deg,#f6f9fc 0%,#e8f4fd 100%);height:100%;padding:24px;font-family:'Inter',sans-serif;color:#0a2540;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <div style="font-size:22px;font-weight:700;color:#0a2540;margin-bottom:4px;letter-spacing:-.03em;">One input.<br>Ten outputs.</div>
+        <div style="font-size:12px;color:#425466;margin-bottom:20px;">Transform any content into platform-ready posts instantly.</div>
+        <!-- Card -->
+        <div style="background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);padding:18px;margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:600;color:#425466;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase;">Content Source</div>
+          <div style="border:1px solid #e6ebf1;border-radius:6px;padding:10px 12px;font-size:13px;color:#a3acb9;margin-bottom:10px;">https://youtube.com/…</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;padding:4px 10px;background:#635bff;color:#fff;border-radius:4px;">LinkedIn</span>
+            <span style="font-size:11px;padding:4px 10px;background:#f0effe;color:#635bff;border-radius:4px;border:1px solid #c7c2fd;">Twitter</span>
+            <span style="font-size:11px;padding:4px 10px;background:#f0effe;color:#635bff;border-radius:4px;border:1px solid #c7c2fd;">Newsletter</span>
+          </div>
+        </div>
+        <!-- Progress bar -->
+        <div style="background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:12px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#425466;margin-bottom:6px;"><span>⚡ Generating LinkedIn post…</span><span>3/5</span></div>
+          <div style="background:#e6ebf1;border-radius:4px;height:4px;"><div style="background:linear-gradient(90deg,#635bff,#00d4ff);height:4px;width:60%;border-radius:4px;"></div></div>
+        </div>
+        <!-- Output -->
+        <div style="background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:14px;">
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:600;color:#635bff;border-bottom:2px solid #635bff;padding-bottom:4px;">LinkedIn</span>
+            <span style="font-size:11px;color:#a3acb9;padding-bottom:4px;">Twitter</span>
+            <span style="font-size:11px;color:#a3acb9;padding-bottom:4px;">Newsletter</span>
+          </div>
+          <div style="font-size:12px;color:#0a2540;line-height:1.7;">Most creators publish once and forget. The ones growing 10x are repurposing every piece into a full content ecosystem...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#f6f9fc · #635bff · #0a2540</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Light + Gradient</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Polished, enterprise feel<br>+ High trust signal<br>+ Great for B2B/SaaS</div>
+    <div class="cons">- Light mode only<br>- Complex shadows<br>- Purple feels generic now</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 4. TWITTER/X-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">04</span>
+    <span class="card-title">Twitter/X-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#000000"></div>
+      <div class="swatch" style="background:#16181c"></div>
+      <div class="swatch" style="background:#1d9bf0"></div>
+      <div class="swatch" style="background:#e7e9ea"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#000;height:100%;padding:20px;font-family:'Inter',sans-serif;color:#e7e9ea;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <!-- Input row -->
+        <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #2f3336;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#333;flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="background:#16181c;border:1px solid #2f3336;border-radius:20px;padding:10px 16px;font-size:13px;color:#71767b;margin-bottom:8px;">Paste a URL to transform…</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <span style="font-size:11px;padding:3px 10px;background:#1d9bf015;color:#1d9bf0;border:1px solid #1d9bf040;border-radius:12px;">LinkedIn</span>
+              <span style="font-size:11px;padding:3px 10px;background:#16181c;color:#71767b;border:1px solid #2f3336;border-radius:12px;">Twitter</span>
+              <span style="font-size:11px;padding:3px 10px;background:#16181c;color:#71767b;border:1px solid #2f3336;border-radius:12px;">Newsletter</span>
+            </div>
+            <div style="text-align:right;"><span style="background:#1d9bf0;color:#000;font-size:12px;font-weight:700;padding:6px 18px;border-radius:20px;">Forge →</span></div>
+          </div>
+        </div>
+        <!-- Progress -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:#71767b;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#1d9bf0;animation:pulse 1s infinite;"></div>
+          Generating your posts…
+          <span style="margin-left:auto;color:#1d9bf0;">3/5</span>
+        </div>
+        <div style="background:#16181c;border-radius:4px;height:2px;margin-bottom:16px;"><div style="background:#1d9bf0;height:2px;width:60%;border-radius:4px;"></div></div>
+        <!-- Tweet preview -->
+        <div style="border:1px solid #2f3336;border-radius:12px;padding:14px;margin-bottom:8px;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#333;flex-shrink:0;"></div>
+            <div><div style="font-size:13px;font-weight:700;color:#e7e9ea;">Your Name</div><div style="font-size:11px;color:#71767b;">@yourhandle</div></div>
+          </div>
+          <div style="font-size:13px;color:#e7e9ea;line-height:1.6;margin-bottom:10px;">1/ Most people waste 90% of their content.<br><br>They create once, publish once, move on.<br><br>Here's the repurposing system that changes everything 🧵</div>
+          <div style="display:flex;gap:16px;color:#71767b;font-size:12px;border-top:1px solid #2f3336;padding-top:8px;">
+            <span>💬 Reply</span><span>🔁 Repost</span><span>❤️ Like</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#000000 · #1d9bf0 · #e7e9ea</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Context-aware (shows final post)<br>+ Immediately recognizable<br>+ High engagement feel</div>
+    <div class="cons">- Too Twitter-specific<br>- Limited brand identity<br>- Awkward for non-tweet formats</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 5. SHADCN DARK AMBER -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">05</span>
+    <span class="card-title">Shadcn Dark Amber</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#09090b"></div>
+      <div class="swatch" style="background:#18181b"></div>
+      <div class="swatch" style="background:#f59e0b"></div>
+      <div class="swatch" style="background:#fbbf24"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#09090b;height:100%;padding:22px;font-family:'Inter',sans-serif;color:#fafafa;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+          <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:14px;">⚡</div>
+          <span style="font-size:16px;font-weight:700;letter-spacing:-.01em;">ContentForge</span>
+          <span style="margin-left:auto;font-size:10px;background:#f59e0b20;color:#f59e0b;padding:3px 8px;border-radius:4px;border:1px solid #f59e0b40;">PRO</span>
+        </div>
+        <!-- Input -->
+        <div style="background:#18181b;border:1px solid #27272a;border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:500;color:#71717a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Source URL</div>
+          <div style="font-size:13px;color:#52525b;">https://youtube.com/watch?v=…</div>
+        </div>
+        <!-- Tone selector -->
+        <div style="display:flex;gap:4px;margin-bottom:10px;">
+          <div style="flex:1;font-size:11px;text-align:center;padding:6px;background:#f59e0b;color:#000;border-radius:6px;font-weight:600;">Professional</div>
+          <div style="flex:1;font-size:11px;text-align:center;padding:6px;background:#18181b;color:#52525b;border-radius:6px;border:1px solid #27272a;">Casual</div>
+          <div style="flex:1;font-size:11px;text-align:center;padding:6px;background:#18181b;color:#52525b;border-radius:6px;border:1px solid #27272a;">Technical</div>
+        </div>
+        <!-- Progress -->
+        <div style="background:#18181b;border:1px solid #27272a;border-radius:8px;padding:10px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;"><span style="color:#71717a;">Generating…</span><span style="color:#f59e0b;">60%</span></div>
+          <div style="background:#27272a;border-radius:2px;height:3px;"><div style="background:linear-gradient(90deg,#f59e0b,#fbbf24);height:3px;width:60%;border-radius:2px;"></div></div>
+        </div>
+        <!-- Output -->
+        <div style="background:#18181b;border:1px solid #27272a;border-radius:8px;overflow:hidden;">
+          <div style="display:flex;border-bottom:1px solid #27272a;">
+            <div style="font-size:11px;padding:8px 14px;color:#f59e0b;border-bottom:2px solid #f59e0b;font-weight:500;">LinkedIn</div>
+            <div style="font-size:11px;padding:8px 14px;color:#52525b;">Twitter</div>
+            <div style="font-size:11px;padding:8px 14px;color:#52525b;">Newsletter</div>
+          </div>
+          <div style="padding:12px;font-size:12px;color:#a1a1aa;line-height:1.65;">Content repurposing isn't a hack — it's a strategy. One long-form piece should seed your entire content calendar for the month...</div>
+          <div style="display:flex;gap:8px;padding:8px 12px;border-top:1px solid #27272a;">
+            <span style="font-size:11px;background:#f59e0b20;color:#f59e0b;padding:4px 10px;border-radius:4px;cursor:pointer;">Copy</span>
+            <span style="font-size:11px;background:#18181b;color:#52525b;padding:4px 10px;border-radius:4px;border:1px solid #27272a;cursor:pointer;">Edit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#09090b · #f59e0b · #fbbf24</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Warm + creative energy<br>+ Amber pops on dark bg<br>+ shadcn = fast to build</div>
+    <div class="cons">- Amber can feel "warning"<br>- Less unique than alternatives<br>- Needs strong typography work</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 6. MEDIUM-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">06</span>
+    <span class="card-title">Medium-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#ffffff"></div>
+      <div class="swatch" style="background:#f9f9f9"></div>
+      <div class="swatch" style="background:#1a1a1a"></div>
+      <div class="swatch" style="background:#1671d2"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#fff;height:100%;padding:28px;font-family:'Merriweather',serif;color:#1a1a1a;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <div style="font-family:'Inter',sans-serif;font-size:11px;color:#999;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;border-bottom:1px solid #eee;padding-bottom:12px;display:flex;justify-content:space-between;"><span>ContentForge</span><span>New +</span></div>
+        <div style="font-size:26px;font-weight:700;line-height:1.2;color:#1a1a1a;margin-bottom:6px;letter-spacing:-.02em;">Turn one piece into ten.</div>
+        <div style="font-family:'Inter',sans-serif;font-size:13px;color:#757575;margin-bottom:20px;line-height:1.6;">Paste any URL and ContentForge transforms it into posts, newsletters, and threads.</div>
+        <div style="border:2px solid #1a1a1a;border-radius:4px;padding:10px 14px;font-family:'Inter',sans-serif;font-size:13px;color:#999;margin-bottom:14px;">Paste URL or content…</div>
+        <!-- Format pills -->
+        <div style="font-family:'Inter',sans-serif;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          <span style="font-size:11px;padding:4px 12px;background:#1a1a1a;color:#fff;border-radius:20px;">LinkedIn</span>
+          <span style="font-size:11px;padding:4px 12px;border:1px solid #ccc;border-radius:20px;color:#666;">Twitter</span>
+          <span style="font-size:11px;padding:4px 12px;border:1px solid #ccc;border-radius:20px;color:#666;">Newsletter</span>
+        </div>
+        <!-- Progress -->
+        <div style="font-family:'Inter',sans-serif;font-size:11px;color:#999;margin-bottom:6px;">Generating LinkedIn post…</div>
+        <div style="background:#f0f0f0;height:2px;margin-bottom:16px;"><div style="background:#1a1a1a;height:2px;width:60%;"></div></div>
+        <!-- Result -->
+        <div style="border-top:3px solid #1a1a1a;padding-top:12px;">
+          <div style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#999;margin-bottom:8px;">LinkedIn Post</div>
+          <div style="font-size:13px;line-height:1.8;color:#1a1a1a;">Content repurposing is the most underrated growth strategy. Most creators are sitting on a goldmine of ideas they've already expressed once...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Merriweather + Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#ffffff · #1a1a1a · #1671d2</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Light</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Elegant, content-first<br>+ Great readability<br>+ Serif = editorial trust</div>
+    <div class="cons">- Light only, dated feel<br>- No dark mode energy<br>- Blends in with competitors</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 7. VERCEL-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">07</span>
+    <span class="card-title">Vercel-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#000000"></div>
+      <div class="swatch" style="background:#111111"></div>
+      <div class="swatch" style="background:#333333"></div>
+      <div class="swatch" style="background:#ffffff"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#000;height:100%;padding:24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden;">
+      <div style="max-width:380px;margin:0 auto;">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+          <span style="font-size:14px;font-weight:700;letter-spacing:-.01em;">ContentForge</span>
+          <div style="display:flex;gap:12px;font-size:12px;color:#666;"><span>Docs</span><span>Deploy ↗</span></div>
+        </div>
+        <!-- Hero text -->
+        <div style="font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-bottom:8px;">Transform content.<br>Ship faster.</div>
+        <div style="font-size:12px;color:#666;margin-bottom:20px;line-height:1.6;">Paste a URL. Get LinkedIn posts, Twitter threads, and newsletters in seconds.</div>
+        <!-- Input -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div style="flex:1;background:#111;border:1px solid #333;border-radius:6px;padding:9px 12px;font-size:12px;color:#444;">https://youtube.com/…</div>
+          <div style="background:#fff;color:#000;font-size:12px;font-weight:600;padding:9px 16px;border-radius:6px;cursor:pointer;white-space:nowrap;">Forge →</div>
+        </div>
+        <!-- Format checkboxes -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;">
+          <div style="background:#111;border:1px solid #fff;border-radius:6px;padding:8px 10px;display:flex;align-items:center;gap:6px;font-size:12px;"><span style="color:#fff">✓</span> LinkedIn</div>
+          <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px 10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#444;"><span>○</span> Twitter</div>
+          <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px 10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#444;"><span>○</span> Newsletter</div>
+          <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px 10px;display:flex;align-items:center;gap:6px;font-size:12px;color:#444;"><span>○</span> Summary</div>
+        </div>
+        <!-- Progress -->
+        <div style="background:#111;border:1px solid #222;border-radius:6px;padding:10px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:4px;"><span>● Generating LinkedIn…</span><span>60%</span></div>
+          <div style="background:#222;height:1px;"><div style="background:#fff;height:1px;width:60%;"></div></div>
+        </div>
+        <!-- Output -->
+        <div style="background:#111;border:1px solid #222;border-radius:6px;padding:12px;">
+          <div style="font-size:11px;color:#666;margin-bottom:6px;display:flex;justify-content:space-between;"><span>LINKEDIN</span><span style="cursor:pointer;color:#fff;">Copy</span></div>
+          <div style="font-size:12px;color:#999;line-height:1.65;">Repurposing content isn't lazy. It's smart distribution. One idea, ten touchpoints, zero extra creative work...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#000000 · #333333 · #ffffff</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark (monochrome)</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Ultra clean, timeless<br>+ Zero distraction<br>+ Content is the hero</div>
+    <div class="cons">- No personality/color<br>- Hard to show hierarchy<br>- Might feel too cold</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 8. FIGMA-INSPIRED -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">08</span>
+    <span class="card-title">Figma-inspired</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#1e1e1e"></div>
+      <div class="swatch" style="background:#2c2c2c"></div>
+      <div class="swatch" style="background:#18a0fb"></div>
+      <div class="swatch" style="background:#a259ff"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#1e1e1e;height:100%;font-family:'Inter',sans-serif;color:#fff;overflow:hidden;display:flex;">
+      <!-- Left toolbar -->
+      <div style="width:36px;background:#2c2c2c;border-right:1px solid #3c3c3c;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;font-size:16px;">
+        <div style="padding:6px;border-radius:4px;background:#18a0fb20;color:#18a0fb;font-size:12px;">⬡</div>
+        <div style="padding:6px;color:#666;font-size:12px;">⬜</div>
+        <div style="padding:6px;color:#666;font-size:12px;">✎</div>
+        <div style="padding:6px;color:#666;font-size:12px;">⊕</div>
+      </div>
+      <!-- Canvas -->
+      <div style="flex:1;padding:16px;overflow:hidden;">
+        <!-- Floating panel: Input -->
+        <div style="background:#2c2c2c;border:1px solid #3c3c3c;border-radius:8px;padding:12px;margin-bottom:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:10px;font-weight:600;color:#18a0fb;text-transform:uppercase;letter-spacing:.06em;">Source</span>
+            <span style="font-size:10px;color:#666;">⌘K</span>
+          </div>
+          <div style="background:#1e1e1e;border-radius:4px;padding:8px 10px;font-size:11px;color:#555;margin-bottom:8px;">youtube.com/watch?v=…</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <span style="font-size:10px;padding:3px 8px;background:#18a0fb20;color:#18a0fb;border-radius:3px;border:1px solid #18a0fb40;">LI</span>
+            <span style="font-size:10px;padding:3px 8px;background:#1e1e1e;color:#555;border-radius:3px;border:1px solid #3c3c3c;">TW</span>
+            <span style="font-size:10px;padding:3px 8px;background:#a259ff20;color:#a259ff;border-radius:3px;border:1px solid #a259ff40;">NL</span>
+          </div>
+        </div>
+        <!-- Progress -->
+        <div style="background:#2c2c2c;border:1px solid #3c3c3c;border-radius:4px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#18a0fb;"></div>
+          <span style="font-size:11px;color:#999;flex:1;">Processing…</span>
+          <div style="background:#3c3c3c;flex:1;height:2px;border-radius:2px;"><div style="background:#18a0fb;height:2px;width:60%;border-radius:2px;"></div></div>
+          <span style="font-size:10px;color:#555;">3/5</span>
+        </div>
+        <!-- Output panels side by side -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:#2c2c2c;border:1px solid #18a0fb40;border-radius:6px;padding:10px;">
+            <div style="font-size:9px;color:#18a0fb;font-weight:600;text-transform:uppercase;margin-bottom:6px;">LinkedIn</div>
+            <div style="font-size:10px;color:#aaa;line-height:1.6;">Content repurposing is the #1 underused strategy for creators who want to grow without burning out...</div>
+          </div>
+          <div style="background:#2c2c2c;border:1px solid #a259ff40;border-radius:6px;padding:10px;">
+            <div style="font-size:9px;color:#a259ff;font-weight:600;text-transform:uppercase;margin-bottom:6px;">Newsletter</div>
+            <div style="font-size:10px;color:#aaa;line-height:1.6;">Most newsletters fail because the creator runs out of ideas. Here's the system to never run dry again...</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right panel -->
+      <div style="width:80px;background:#2c2c2c;border-left:1px solid #3c3c3c;padding:10px 8px;font-size:10px;color:#666;">
+        <div style="margin-bottom:10px;"><div style="color:#fff;margin-bottom:4px;">Tone</div><div style="background:#1e1e1e;padding:4px 6px;border-radius:3px;color:#18a0fb;font-size:9px;">Pro</div></div>
+        <div><div style="color:#fff;margin-bottom:4px;">Format</div><div style="background:#1e1e1e;padding:4px 6px;border-radius:3px;color:#aaa;font-size:9px;">LinkedIn</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Inter</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#1e1e1e · #18a0fb · #a259ff</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Unique, canvas-like feel<br>+ Side-by-side comparison<br>+ Power user energy</div>
+    <div class="cons">- Complex to build<br>- Steep learning curve<br>- Too much chrome for simple task</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 9. TERMINAL -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">09</span>
+    <span class="card-title">Terminal</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#0d0d0d"></div>
+      <div class="swatch" style="background:#00ff88"></div>
+      <div class="swatch" style="background:#ff6b35"></div>
+      <div class="swatch" style="background:#00d4ff"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:#0d0d0d;height:100%;padding:0;font-family:'JetBrains Mono',monospace;color:#00ff88;overflow:hidden;">
+      <!-- Window chrome -->
+      <div style="background:#1a1a1a;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #222;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#ff5f57;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#ffbd2e;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#28c840;"></div>
+        <span style="font-size:10px;color:#666;margin-left:8px;">contentforge — bash</span>
+      </div>
+      <div style="padding:16px;font-size:11px;line-height:1.9;">
+        <div><span style="color:#666;">~/contentforge</span> <span style="color:#00d4ff;">$</span> forge --input "https://youtube.com/watch?v=..."</div>
+        <div style="color:#666;">→ Detecting content type… <span style="color:#00ff88;">YouTube ✓</span></div>
+        <div style="color:#666;">→ Extracting transcript… <span style="color:#00ff88;">4,218 words ✓</span></div>
+        <div style="color:#666;">→ Running analysis… <span style="color:#00ff88;">done ✓</span></div>
+        <div style="color:#ffbd2e;">→ Generating LinkedIn post…</div>
+        <!-- Progress bar terminal style -->
+        <div style="margin:4px 0;"><span style="color:#666;">[</span><span style="color:#00ff88;">████████████░░░░░░░░</span><span style="color:#666;">]</span> <span style="color:#00d4ff;">60%</span></div>
+        <div style="color:#666;font-size:10px;">ETA: ~3s · tokens: 487/500</div>
+        <div style="margin-top:8px;border:1px solid #1a3a1a;border-radius:4px;padding:10px;background:#0d1a0d;">
+          <div style="color:#666;font-size:10px;margin-bottom:4px;">--- linkedin.output ---</div>
+          <div style="color:#00ff88;font-size:10px;line-height:1.8;">Content repurposing is the most<br>underrated creator strategy.<br><br>Most people create once. The best<br>creators create once and publish 10x.</div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:12px;font-size:10px;">
+          <span style="color:#00d4ff;cursor:pointer;">[copy]</span>
+          <span style="color:#ff6b35;cursor:pointer;">[regenerate]</span>
+          <span style="color:#666;cursor:pointer;">[next →]</span>
+        </div>
+        <div style="margin-top:8px;"><span style="color:#666;">~/contentforge</span> <span style="color:#00d4ff;">$</span> <span style="animation:blink 1s infinite;">▋</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">JetBrains Mono</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#0d0d0d · #00ff88 · #00d4ff</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Extremely memorable<br>+ Devs love it<br>+ Progress feels native</div>
+    <div class="cons">- Niche audience<br>- Alienates non-tech users<br>- Hard to show rich previews</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 10. GRADIENT CREATIVE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-num">10</span>
+    <span class="card-title">Gradient Creative</span>
+    <div class="swatches">
+      <div class="swatch" style="background:#0a0015"></div>
+      <div class="swatch" style="background:#7c3aed"></div>
+      <div class="swatch" style="background:#ec4899"></div>
+      <div class="swatch" style="background:#06b6d4"></div>
+    </div>
+  </div>
+  <div class="preview">
+    <div style="background:linear-gradient(135deg,#0a0015 0%,#0f0528 50%,#0a0a1a 100%);height:100%;padding:22px;font-family:'Space Grotesk',sans-serif;color:#fff;overflow:hidden;position:relative;">
+      <!-- Background orbs -->
+      <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,#7c3aed30,transparent 70%);border-radius:50%;pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;background:radial-gradient(circle,#ec489930,transparent 70%);border-radius:50%;pointer-events:none;"></div>
+      <div style="max-width:380px;margin:0 auto;position:relative;">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
+          <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-size:14px;">⚡</div>
+          <span style="font-size:16px;font-weight:700;background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ContentForge</span>
+        </div>
+        <!-- Glassmorphism input card -->
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;margin-bottom:10px;backdrop-filter:blur(10px);">
+          <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Drop your content</div>
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.3);margin-bottom:10px;">https://youtube.com/…</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;padding:5px 12px;background:linear-gradient(135deg,#7c3aed,#ec4899);border-radius:20px;font-weight:500;">LinkedIn</span>
+            <span style="font-size:11px;padding:5px 12px;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);border-radius:20px;color:#67e8f9;">Twitter</span>
+            <span style="font-size:11px;padding:5px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:rgba(255,255,255,.4);">Newsletter</span>
+          </div>
+        </div>
+        <!-- Progress -->
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;"><span style="color:rgba(255,255,255,.4);">Generating…</span><span style="background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;">60%</span></div>
+          <div style="background:rgba(255,255,255,.08);border-radius:4px;height:3px;"><div style="background:linear-gradient(90deg,#7c3aed,#ec4899,#06b6d4);height:3px;width:60%;border-radius:4px;"></div></div>
+        </div>
+        <!-- Output glassmorphism card -->
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:14px;">
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;border-bottom:1px solid #7c3aed;padding-bottom:4px;">LinkedIn</span>
+            <span style="font-size:11px;color:rgba(255,255,255,.25);padding-bottom:4px;">Twitter</span>
+            <span style="font-size:11px;color:rgba(255,255,255,.25);padding-bottom:4px;">Newsletter</span>
+          </div>
+          <div style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;">The creators winning on LinkedIn in 2024 aren't creating more — they're distributing smarter. One video → 10 touchpoints → 10x reach.</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <span style="font-size:11px;background:linear-gradient(135deg,#7c3aed,#ec4899);padding:4px 14px;border-radius:8px;cursor:pointer;">Copy</span>
+            <span style="font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:4px 14px;border-radius:8px;color:rgba(255,255,255,.5);cursor:pointer;">Edit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-meta">
+    <div class="meta-block"><span class="meta-label">Fonts</span><span class="meta-val">Space Grotesk</span></div>
+    <div class="meta-block"><span class="meta-label">Palette</span><span class="meta-val">#7c3aed · #ec4899 · #06b6d4</span></div>
+    <div class="meta-block"><span class="meta-label">Mode</span><span class="meta-val">Dark + Glassmorphism</span></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">+ Visually stunning<br>+ Memorable brand identity<br>+ Feels premium/futuristic</div>
+    <div class="cons">- Gradients can fatigue<br>- Hard to maintain consistency<br>- Accessibility challenges</div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+
+<div style="text-align:center;margin-top:48px;padding:24px;color:#334155;font-size:13px;">
+  ContentForge · Visual References · Choose your direction
+</div>
+
+</body>
+</html>

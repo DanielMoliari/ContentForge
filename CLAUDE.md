@@ -61,20 +61,32 @@ Monorepo with two packages: `packages/web` (React SPA served by Vite, proxies /a
 - [x] docs/PIPELINE.md — 4-step async pipeline design
 - [x] docs/ARCHITECTURE.md — full system diagram + patterns
 - [x] docs/PROMPTS.md — system prompts for all 5 formats × 4 tones
+- [x] Visual style chosen: Dark Amber (#5) — zinc-950 bg, amber-500 accent, Inter font
+- [x] Design system — tailwind.config.ts with zinc/amber palette, animation tokens
+- [x] Global CSS — .btn-primary/secondary/ghost, .card, .input, .badge-*, .skeleton, .divider-amber
+- [x] API lib files — prisma.ts, redis.ts, logger.ts, crypto.ts (Node scrypt, no bcrypt)
+- [x] Auth plugin — JWT authenticate hook for protected routes
+- [x] Zod schemas — registerSchema, loginSchema, createSourceSchema, paginationSchema
+- [x] API routes — POST/GET /auth (register, login, me), CRUD /sources, GET/PATCH/POST /transformations
+- [x] Frontend types — User, Source, Transformation, TransformationFormat, Tone, etc.
+- [x] Frontend lib — axios client with JWT interceptor, auth localStorage helpers
+- [x] Zustand toast store — success/error/info toasts with auto-dismiss
+- [x] UI components — Spinner, Badge, Tabs, ToastContainer
+- [x] AppLayout — sidebar with nav links, user info, logout
+- [x] Pages — Login, Register, Dashboard (with skeletons), NewSource, Results
+- [x] React Router — protected routes, redirect to /login if unauthenticated
 
 ---
 
 ## Features Pending
 
-- [ ] Auth (register/login with JWT)
-- [ ] Content input (URL fetch + manual paste)
-- [ ] YouTube transcript extraction
 - [ ] LLM service layer (Anthropic + OpenAI adapters)
-- [ ] Tone of voice profiles
-- [ ] Format generators (LinkedIn, Twitter, Newsletter, Carousel, Summary)
-- [ ] Content history / dashboard
-- [ ] User settings
-- [ ] Export (copy to clipboard, download)
+- [ ] Content extractors (YouTube, Article, Twitter, PlainText)
+- [ ] BullMQ workers (extraction, analysis, generation queues)
+- [ ] WebSocket real-time job status updates
+- [ ] Demo mode (pre-cached Redis results)
+- [ ] User settings page
+- [ ] Token usage tracking UI
 
 ---
 
