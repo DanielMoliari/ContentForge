@@ -29,7 +29,7 @@ const DEMO_CONTENT: Record<TransformationFormat, string> = {
 After analyzing hundreds of workflows, here's what the most effective teams have in common:
 
 1. They treat AI as a collaborator, not a replacement
-2. They build feedback loops around every AI-generated output
+2. They build review loops around every generated output
 3. They invest in prompt libraries as a competitive asset
 
 The teams that are winning right now aren't using more AI tools — they're using fewer tools, better.
@@ -154,7 +154,7 @@ Try ContentForge free — no credit card required`,
 **Recommended Actions:**
 - Audit current AI tools and consolidate to highest-value integrations
 - Establish prompt libraries as organizational knowledge assets
-- Build human review checkpoints into all AI-assisted workflows`,
+- Build human review checkpoints into all automated workflows`,
 }
 
 // ---------------------------------------------------------------------------
