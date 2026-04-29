@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { ZodError } from 'zod'
 
+import { extractionQueue } from '../lib/queue.js'
 import prisma from '../lib/prisma.js'
 import { authenticate } from '../plugins/auth.js'
 import { createSourceSchema, paginationSchema } from '../schemas/source.js'
@@ -45,6 +46,12 @@ export default async function sourcesRoutes(
           transformations: true,
         },
       })
+
+      await extractionQueue.add(
+        'extract',
+        { sourceId: source.id },
+        { attempts: 3, backoff: { type: 'exponential', delay: 1000 } },
+      )
 
       return reply.status(201).send(source)
     },

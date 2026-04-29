@@ -2,10 +2,16 @@ import fastifyCors from '@fastify/cors'
 import fastifyHelmet from '@fastify/helmet'
 import fastifyJwt from '@fastify/jwt'
 import fastifyRateLimit from '@fastify/rate-limit'
+import fastifySwagger from '@fastify/swagger'
+import fastifySwaggerUi from '@fastify/swagger-ui'
 import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest } from 'fastify'
 
 import authRoutes from './routes/auth.js'
+import billingRoutes from './routes/billing.js'
+import demoRoutes from './routes/demo.js'
 import sourcesRoutes from './routes/sources.js'
+import sseRoutes from './routes/sse.js'
+import templatesRoutes from './routes/templates.js'
 import transformationsRoutes from './routes/transformations.js'
 
 export async function buildServer() {
@@ -15,6 +21,19 @@ export async function buildServer() {
       ? { transport: { target: 'pino-pretty', options: { colorize: true } } }
       : true,
   })
+
+  await server.register(fastifySwagger, {
+    openapi: {
+      info: { title: 'ContentForge API', version: '1.0.0', description: 'Content repurposing API' },
+      servers: [{ url: 'http://localhost:3001' }],
+      components: {
+        securitySchemes: {
+          bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+        },
+      },
+    },
+  })
+  await server.register(fastifySwaggerUi, { routePrefix: '/docs', uiConfig: { docExpansion: 'list' } })
 
   await server.register(fastifyHelmet)
   await server.register(fastifyCors, {
@@ -45,6 +64,17 @@ export async function buildServer() {
   await server.register(authRoutes, { prefix: '/api/auth' })
   await server.register(sourcesRoutes, { prefix: '/api/sources' })
   await server.register(transformationsRoutes, { prefix: '/api/transformations' })
+  await server.register(demoRoutes, { prefix: '/api/demo' })
+  await server.register(templatesRoutes, { prefix: '/api/templates' })
+  await server.register(billingRoutes, { prefix: '/api/billing' })
+  await server.register(sseRoutes, { prefix: '/api/sse' })
+
+  if (process.env['NODE_ENV'] !== 'test') {
+    const { startExtractionWorker } = await import('./workers/extractionWorker.js')
+    const { startTransformationWorker } = await import('./workers/transformationWorker.js')
+    startExtractionWorker()
+    startTransformationWorker()
+  }
 
   return server
 }
