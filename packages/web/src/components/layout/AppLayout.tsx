@@ -11,8 +11,10 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard', to: '/', icon: '⊞' },
+  { label: 'Dashboard', to: '/dashboard', icon: '⊞' },
   { label: 'New', to: '/new', icon: '＋' },
+  { label: 'Templates', to: '/templates', icon: '◧' },
+  { label: 'Usage', to: '/usage', icon: '◑' },
   { label: 'Settings', to: '/settings', icon: '⚙' },
 ]
 
