@@ -75,18 +75,28 @@ Monorepo with two packages: `packages/web` (React SPA served by Vite, proxies /a
 - [x] AppLayout — sidebar with nav links, user info, logout
 - [x] Pages — Login, Register, Dashboard (with skeletons), NewSource, Results
 - [x] React Router — protected routes, redirect to /login if unauthenticated
+- [x] LLM service layer — ILLMProvider interface, AnthropicProvider (claude-sonnet-4-5), OpenAIProvider (gpt-4o-mini), fallback on 429/503
+- [x] PromptBuilder — all 5 format prompts × 4 tone modifiers hardcoded from PROMPTS.md
+- [x] Content extractors — YouTubeExtractor (youtube-transcript), ArticleExtractor (Readability+Cheerio), TwitterExtractor (oEmbed), TextExtractor
+- [x] ContentAnalyzer — structured JSON analysis via LLM with safe fallback
+- [x] BullMQ pipeline — extractionQueue + transformationQueue, extraction worker (concurrency 3), transformation worker (concurrency 5)
+- [x] Redis pub/sub — source:status and transformation:status channels for real-time updates
+- [x] SSE route — GET /api/sse/source/:id with keep-alive and subscriber-per-connection
+- [x] Demo routes — GET /api/demo/sources, GET /api/demo/sources/:slug (Redis cache)
+- [x] Templates CRUD — GET/POST/DELETE /api/templates
+- [x] Billing/usage — GET /api/billing/usage with token metrics + recent logs
+- [x] Swagger UI — /docs with OpenAPI 3.0, Bearer auth scheme
 
 ---
 
 ## Features Pending
 
-- [ ] LLM service layer (Anthropic + OpenAI adapters)
-- [ ] Content extractors (YouTube, Article, Twitter, PlainText)
-- [ ] BullMQ workers (extraction, analysis, generation queues)
-- [ ] WebSocket real-time job status updates
-- [ ] Demo mode (pre-cached Redis results)
+- [ ] Frontend: connect NewSource page to real API + SSE progress
+- [ ] Frontend: connect Results page to real transformation data
+- [ ] Frontend: token usage indicator in sidebar
+- [ ] Demo mode: seed script to pre-compute and cache demo results
 - [ ] User settings page
-- [ ] Token usage tracking UI
+- [ ] Refresh token rotation
 
 ---
 
