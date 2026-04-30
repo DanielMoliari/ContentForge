@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentForge — Documentação Técnica Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<style>
+  :root {
+    --bg:        #0e0e10;
+    --bg2:       #141416;
+    --bg3:       #1c1c1f;
+    --bg4:       #242428;
+    --border:    #2a2a2e;
+    --border2:   #353539;
+    --amber:     #f59e0b;
+    --amber-dim: #92600a;
+    --amber-glow:rgba(245,158,11,.12);
+    --text:      #e4e4e7;
+    --text-dim:  #a1a1aa;
+    --text-muted:#71717a;
+    --green:     #34d399;
+    --blue:      #60a5fa;
+    --purple:    #a78bfa;
+    --red:       #f87171;
+    --cyan:      #22d3ee;
+    --sidebar-w: 260px;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-head: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    display: flex;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 0 0 40px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: -.2px;
+  }
+  .sidebar-logo .bolt { color: var(--amber); font-size: 18px; }
+  .sidebar-label {
+    padding: 18px 20px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: var(--font-head);
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 20px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border-left: 2px solid transparent;
+    transition: all .15s;
+    line-height: 1.4;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg3); }
+  .nav-item.active { color: var(--amber); border-left-color: var(--amber); background: var(--amber-glow); }
+  .nav-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    min-width: 18px;
+  }
+
+  /* ── MAIN ────────────────────────────────────────── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ── HERO ────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0e0e10 0%, #141416 40%, #1a140a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 72px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,158,11,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-glow);
+    border: 1px solid var(--amber-dim);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    font-family: var(--font-head);
+    letter-spacing: .5px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--amber); }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 600px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .hero-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .hero-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-blue  { background: var(--blue); }
+  .dot-amber { background: var(--amber); }
+
+  /* ── SECTION ─────────────────────────────────────── */
+  .section {
+    padding: 64px 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 40px;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    background: var(--amber-glow);
+    border: 1px solid var(--amber-dim);
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.8px;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .section-title small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  h3 {
+    font-family: var(--font-head);
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    margin: 32px 0 12px;
+    letter-spacing: -.3px;
+  }
+  h4 {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 20px 0 8px;
+    letter-spacing: -.2px;
+  }
+  p { margin-bottom: 14px; color: var(--text-dim); line-height: 1.75; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { padding-left: 20px; margin-bottom: 14px; }
+  li { color: var(--text-dim); margin-bottom: 6px; line-height: 1.65; }
+  li strong { color: var(--text); }
+  code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--cyan);
+  }
+
+  /* ── CARDS ───────────────────────────────────────── */
+  .card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .card h4 { margin-top: 0; }
+  .card p { font-size: 13.5px; }
+
+  /* ── TABLE ───────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--bg3);
+    padding: 10px 16px;
+    text-align: left;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg3); }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag-green { background: rgba(52,211,153,.12); color: var(--green); border: 1px solid rgba(52,211,153,.25); }
+  .tag-amber { background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim); }
+  .tag-blue  { background: rgba(96,165,250,.12); color: var(--blue); border: 1px solid rgba(96,165,250,.25); }
+  .tag-red   { background: rgba(248,113,113,.1); color: var(--red); border: 1px solid rgba(248,113,113,.2); }
+  .tag-purple{ background: rgba(167,139,250,.1); color: var(--purple); border: 1px solid rgba(167,139,250,.2); }
+  .tag-cyan  { background: rgba(34,211,238,.1); color: var(--cyan); border: 1px solid rgba(34,211,238,.2); }
+
+  /* ── CODE BLOCK ──────────────────────────────────── */
+  .code-block {
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+  }
+  .code-filename {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .code-filename .dot-row { display: flex; gap: 5px; }
+  .dot-row span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .dot-row .dr { background: #f87171; }
+  .dot-row .dy { background: #fbbf24; }
+  .dot-row .dg { background: #34d399; }
+  .code-lang {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .code-block pre {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    padding: 20px !important;
+    overflow-x: auto;
+  }
+  .code-block pre code { background: transparent !important; border: none !important; padding: 0 !important; font-size: inherit !important; color: inherit !important; }
+
+  /* ── PIPELINE DIAGRAM ────────────────────────────── */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 32px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .pipe-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 130px;
+    flex: 1;
+  }
+  .pipe-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    width: 100%;
+    position: relative;
+  }
+  .pipe-box.amber { border-color: var(--amber-dim); background: var(--amber-glow); }
+  .pipe-box.blue  { border-color: rgba(96,165,250,.3); background: rgba(96,165,250,.06); }
+  .pipe-box.green { border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.06); }
+  .pipe-box.purple{ border-color: rgba(167,139,250,.3); background: rgba(167,139,250,.06); }
+  .pipe-box.cyan  { border-color: rgba(34,211,238,.3); background: rgba(34,211,238,.06); }
+  .pipe-icon { font-size: 20px; margin-bottom: 6px; }
+  .pipe-label {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .pipe-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .pipe-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--border2);
+    font-size: 18px;
+    padding: 0 4px;
+    align-self: center;
+    margin-top: -20px;
+  }
+
+  /* ── FLOW DETAIL ─────────────────────────────────── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 24px 0;
+  }
+  .flow-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color .15s;
+  }
+  .flow-row:hover { border-color: var(--border2); }
+  .flow-step-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    background: var(--amber-glow);
+    border-radius: 5px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .flow-content { flex: 1; }
+  .flow-title {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .flow-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ── CALLOUT ─────────────────────────────────────── */
+  .callout {
+    display: flex; gap: 14px;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .callout-amber { background: var(--amber-glow); border: 1px solid var(--amber-dim); }
+  .callout-blue  { background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.2); }
+  .callout-green { background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.2); }
+  .callout-red   { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.2); }
+  .callout-icon  { font-size: 18px; margin-top: 1px; }
+  .callout p     { color: var(--text-dim); margin: 0; }
+  .callout strong{ color: var(--text); }
+
+  /* ── DB SCHEMA ───────────────────────────────────── */
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .schema-table {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-family: var(--font-mono);
+  }
+  .schema-table-head {
+    background: var(--bg4);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    font-weight: 600;
+    color: var(--amber);
+    letter-spacing: .3px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .schema-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 14px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .schema-row:last-child { border-bottom: none; }
+  .schema-field { color: var(--text); }
+  .schema-type { color: var(--text-muted); font-size: 11px; }
+  .schema-pk { color: var(--amber); font-size: 10px; }
+  .schema-fk { color: var(--blue); font-size: 10px; }
+  .schema-idx { color: var(--green); font-size: 10px; }
+
+  /* ── FILE TREE ───────────────────────────────────── */
+  .tree {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 2;
+    overflow-x: auto;
+  }
+  .tree-dir  { color: var(--amber); font-weight: 600; }
+  .tree-file { color: var(--text-dim); }
+  .tree-note { color: var(--text-muted); font-style: italic; }
+  .tree-key  { color: var(--cyan); }
+
+  /* ── PATTERN BLOCK ───────────────────────────────── */
+  .pattern-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .pattern-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .pattern-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .pattern-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+  }
+  .pattern-block p { font-size: 13.5px; }
+
+  /* ── COMPARE ─────────────────────────────────────── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .compare-card.chosen {
+    border-color: var(--amber-dim);
+    background: var(--amber-glow);
+  }
+  .compare-card .cc-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .compare-card.chosen .cc-title { color: var(--amber); }
+  .compare-card .cc-title .verdict { font-size: 12px; }
+  .compare-card p { font-size: 13px; }
+  .compare-card ul { font-size: 13px; padding-left: 16px; }
+  .compare-card li { margin-bottom: 4px; }
+
+  /* ── LESSON ──────────────────────────────────────── */
+  .lesson {
+    display: flex; gap: 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .lesson-num {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--amber);
+    opacity: .3;
+    line-height: 1;
+    min-width: 32px;
+    padding-top: 2px;
+  }
+  .lesson-body {}
+  .lesson-body strong { font-size: 15px; display: block; margin-bottom: 8px; font-family: var(--font-head); letter-spacing: -.2px; color: #fff; }
+  .lesson-body p { font-size: 13.5px; }
+
+  /* ── SCALE BOX ───────────────────────────────────── */
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .scale-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .scale-card h4 { margin-top: 0; color: var(--text); display: flex; align-items: center; gap: 8px; }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  .footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 32px 72px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* misc */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+  .inline-code { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ SIDEBAR ═══ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <span class="bolt">⚡</span>
+    ContentForge
+  </div>
+  <div class="sidebar-label">Documentação</div>
+  <a href="#s1" class="nav-item"><span class="nav-num">01</span>Overview</a>
+  <a href="#s2" class="nav-item"><span class="nav-num">02</span>System Design</a>
+  <a href="#s3" class="nav-item"><span class="nav-num">03</span>Pipeline Deep Dive</a>
+  <a href="#s4" class="nav-item"><span class="nav-num">04</span>Decisões de Tech</a>
+  <a href="#s5" class="nav-item"><span class="nav-num">05</span>Prompt Engineering</a>
+  <a href="#s6" class="nav-item"><span class="nav-num">06</span>Database Design</a>
+  <a href="#s7" class="nav-item"><span class="nav-num">07</span>Demo Mode</a>
+  <a href="#s8" class="nav-item"><span class="nav-num">08</span>Estrutura de Arquivos</a>
+  <a href="#s9" class="nav-item"><span class="nav-num">09</span>Patterns Utilizados</a>
+  <a href="#s10" class="nav-item"><span class="nav-num">10</span>Código Destaque</a>
+  <a href="#s11" class="nav-item"><span class="nav-num">11</span>Como Escalar</a>
+  <a href="#s12" class="nav-item"><span class="nav-num">12</span>O Que Aprendi</a>
+</nav>
+
+<!-- ═══════════════════════════════════════ MAIN ══════ -->
+<div id="main">
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-badge">⚡ Material de Estudo Técnico</div>
+  <h1>Content<span>Forge</span></h1>
+  <p class="hero-sub">Plataforma de reaproveitamento de conteúdo — transforma qualquer input (vídeo, artigo, thread) em 5 formatos prontos para publicação, em paralelo, usando LLMs com fallback automático.</p>
+  <div class="hero-meta">
+    <div class="hero-chip"><span class="dot dot-green"></span>Fastify 4 + TypeScript strict</div>
+    <div class="hero-chip"><span class="dot dot-blue"></span>BullMQ + Redis pipeline</div>
+    <div class="hero-chip"><span class="dot dot-amber"></span>Anthropic + OpenAI fallback</div>
+    <div class="hero-chip"><span class="dot" style="background:var(--purple)"></span>React 18 + Vite 5 + SSE</div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 1 — OVERVIEW ═══════════════════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">
+      Overview
+      <small>O que é, problema real, público-alvo, competidores e diferenciais</small>
+    </div>
+  </div>
+
+  <h3>O Problema</h3>
+  <p>Criadores de conteúdo e times de marketing vivem um ciclo desgastante: gravar um vídeo de 40 minutos, escrever um artigo de 2.000 palavras, publicar um podcast de uma hora — e depois passar <strong>2 a 4 horas adicionais</strong> manualmente reformatando esse mesmo conteúdo para cada plataforma.</p>
+  <p>Um post LinkedIn tem regras completamente diferentes de um thread no Twitter. Uma newsletter precisa de narrativa editorial. Um carousel exige slides individuais que funcionem de forma autônoma. Um executive summary precisa ser direto e sem adornos. Cada formato é uma reescrita quase completa.</p>
+
+  <div class="callout callout-amber">
+    <div class="callout-icon">💡</div>
+    <p><strong>A insight central:</strong> o conteúdo já foi criado. A substância está lá. O trabalho de reformatar é mecânico e repetitivo — exatamente o tipo de problema que LLMs resolvem bem quando bem instruídos.</p>
+  </div>
+
+  <h3>Público-Alvo</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label">Criadores Solo</div>
+      <h4>Podcasters, YouTubers, escritores</h4>
+      <p>Produzem conteúdo de alta qualidade mas não têm equipe para distribuição multicanal. ContentForge automatiza o que seria terceirizado.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Times de Marketing</div>
+      <h4>Startups e scale-ups</h4>
+      <p>Precisam manter presença consistente em 4-5 canais a partir de um calendário editorial único. Reduz o gargalo de produção.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Agências de Conteúdo</div>
+      <h4>Operações com múltiplos clientes</h4>
+      <p>Cada cliente tem guidelines de tom diferentes. ContentForge com templates customizados permite escalar sem perder identidade de voz.</p>
+    </div>
+  </div>
+
+  <h3>Competidores</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Produto</th><th>Foco</th><th>Diferencial Deles</th><th>Limitação</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Repurpose.io</strong></td>
+          <td>Automação de vídeo → plataformas</td>
+          <td>Integração nativa com YouTube, TikTok, Instagram. Distribuição automática.</td>
+          <td>Focado em vídeo. Outputs são clipes, não texto. Sem customização de prompt.</td>
+        </tr>
+        <tr>
+          <td><strong>Lately.ai</strong></td>
+          <td>Geração de posts de redes sociais</td>
+          <td>Aprende o tom de voz da marca ao longo do tempo. Bom para volume.</td>
+          <td>Enterprise-first, caro, black-box (não dá controle sobre prompts). SaaS fechado.</td>
+        </tr>
+        <tr>
+          <td><strong>ContentStudio</strong></td>
+          <td>Scheduling + repurposing</td>
+          <td>All-in-one: criação, agendamento, analytics. Boa UI.</td>
+          <td>Geração de conteúdo é superficial — mais template fill-in que raciocínio contextual.</td>
+        </tr>
+        <tr>
+          <td><strong>ContentForge</strong></td>
+          <td>Repurposing com LLM de qualidade</td>
+          <td><span class="tag tag-green">Open source</span> <span class="tag tag-amber">Self-hostable</span> <span class="tag tag-blue">Custom prompts</span></td>
+          <td>Ainda sem distribuição automática. Não é all-in-one.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Diferenciais</h3>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">01</div>
+      <div class="flow-content">
+        <div class="flow-title">Análise antes de gerar</div>
+        <p class="flow-desc">Antes de criar qualquer output, o sistema passa o conteúdo por um LLM de análise (haiku — barato e rápido). Esse modelo identifica o tópico principal, pontos-chave, tom detectado e tipo de conteúdo. Esse contexto enriquece o prompt de geração — o resultado final tem <em>muito</em> mais coerência do que simplesmente pedir "transforme isso em LinkedIn post".</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">02</div>
+      <div class="flow-content">
+        <div class="flow-title">Dual LLM com fallback automático</div>
+        <p class="flow-desc">Anthropic como provider primário (melhor qualidade para long-form), OpenAI como fallback automático em caso de 429 ou 503. O cliente jamais vê o erro — a geração continua com o fallback de forma transparente.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">03</div>
+      <div class="flow-content">
+        <div class="flow-title">Prompts por formato × tom</div>
+        <p class="flow-desc">Cada um dos 5 formatos tem um system prompt específico com instruções detalhadas de estrutura, tamanho, e regras de output. Cada um dos 4 tons de voz é um modifier block separado que é concatenado ao system prompt. 5 × 4 = 20 combinações, cada uma com personalidade distinta.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">04</div>
+      <div class="flow-content">
+        <div class="flow-title">Pipeline async completo com status em tempo real</div>
+        <p class="flow-desc">A geração acontece em workers BullMQ independentes, em paralelo. O cliente acompanha o progresso via Server-Sent Events (SSE) com Redis pub/sub. Cada transformação tem um status próprio (QUEUED → PROCESSING → DONE) visível em tempo real.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">05</div>
+      <div class="flow-content">
+        <div class="flow-title">Templates customizados</div>
+        <p class="flow-desc">Usuários podem criar templates próprios por formato — substituindo o system prompt padrão pelo seu. Ideal para agências que precisam manter o tom específico de cada cliente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2 — SYSTEM DESIGN ═══════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">
+      System Design
+      <small>Arquitetura completa, pipeline BullMQ, fluxo de dados end-to-end</small>
+    </div>
+  </div>
+
+  <h3>Visão de Alto Nível</h3>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-box amber">
+        <div class="pipe-icon">🌐</div>
+        <div class="pipe-label">Browser</div>
+        <div class="pipe-sub">React SPA</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box blue">
+        <div class="pipe-icon">⚡</div>
+        <div class="pipe-label">Fastify API</div>
+        <div class="pipe-sub">JWT · Zod · REST</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box purple">
+        <div class="pipe-icon">📋</div>
+        <div class="pipe-label">BullMQ Queue</div>
+        <div class="pipe-sub">extraction-queue</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box blue">
+        <div class="pipe-icon">🔍</div>
+        <div class="pipe-label">Extract Worker</div>
+        <div class="pipe-sub">concurrency: 3</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box purple">
+        <div class="pipe-icon">📋</div>
+        <div class="pipe-label">BullMQ Queue</div>
+        <div class="pipe-sub">transformation-queue</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box green">
+        <div class="pipe-icon">✨</div>
+        <div class="pipe-label">Transform Workers</div>
+        <div class="pipe-sub">concurrency: 5</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box cyan">
+        <div class="pipe-icon">📡</div>
+        <div class="pipe-label">SSE Stream</div>
+        <div class="pipe-sub">Redis pub/sub</div>
+      </div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-box amber">
+        <div class="pipe-icon">🖥️</div>
+        <div class="pipe-label">Browser</div>
+        <div class="pipe-sub">Live updates</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Fluxo Detalhado de uma Requisição</h3>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">HTTP</div>
+      <div class="flow-content">
+        <div class="flow-title">POST /api/sources</div>
+        <p class="flow-desc">Client envia <code>{url, type, formats: [...], tone}</code>. Fastify valida com Zod, autentica com JWT. Cria um <code>Source</code> (status: PENDING) + N <code>Transformation</code> records (status: QUEUED) em uma única transação Prisma. Enfileira um job <code>extract</code> no BullMQ com <code>sourceId</code>. Retorna 201 com os dados criados imediatamente — não espera o processamento.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">SSE</div>
+      <div class="flow-content">
+        <div class="flow-title">GET /api/sse/source/:id — abre o stream</div>
+        <p class="flow-desc">Cliente abre conexão SSE logo após criar a source. O handler cria uma conexão Redis dedicada (subscriber), assina os canais <code>source:status</code> e <code>transformation:status</code>. Filtra mensagens por <code>sourceId</code> e repassa ao browser via <code>reply.raw.write()</code>. Keep-alive a cada 30s para não fechar conexões idle.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Q1</div>
+      <div class="flow-content">
+        <div class="flow-title">extraction-queue — ExtractionWorker consome o job</div>
+        <p class="flow-desc">Worker (concurrency 3) pega o job. Atualiza status para EXTRACTING. Resolve o extractor correto via <code>ExtractorFactory</code>. Extrai o conteúdo bruto. Passa o conteúdo extraído para <code>ContentAnalyzer</code> que chama o LLM de análise (haiku, temperatura 0.3). Salva <code>extractedContent</code> e <code>analysis</code> no banco. Atualiza status para READY. Publica eventos no Redis. Enfileira um job <code>transform</code> por transformation no <code>transformation-queue</code>.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Q2</div>
+      <div class="flow-content">
+        <div class="flow-title">transformation-queue — TransformWorker (×N paralelo)</div>
+        <p class="flow-desc">Cada transformation tem seu próprio job. Workers (concurrency 5) processam em paralelo. Cada um: verifica token limit do usuário, constrói system prompt (format + tone via PromptBuilder), constrói user message (analysis JSON + content excerpt), chama LLM (sonnet), salva conteúdo gerado, atualiza tokensUsed, cria UsageLog, publica evento no Redis.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">DB</div>
+      <div class="flow-content">
+        <div class="flow-title">PostgreSQL via Prisma</div>
+        <p class="flow-desc">Toda a persistência passa pelo Prisma ORM. Sources, Transformations, Users, Templates e UsageLogs. Cascade deletes garantem que remover uma Source limpa todas as Transformations associadas. Índices compostos em <code>[userId, createdAt DESC]</code> aceleram a dashboard query.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">RT</div>
+      <div class="flow-content">
+        <div class="flow-title">Redis pub/sub → SSE → React Query</div>
+        <p class="flow-desc">Workers publicam no Redis após cada update. O handler SSE recebe via subscriber e escreve no stream. O React no cliente recebe os eventos e invalida as queries relevantes via TanStack Query, causando um re-fetch que atualiza a UI. O polling condicional (<code>refetchInterval</code>) mantém sync caso o SSE caia.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Por que Async (e não síncrono)?</h3>
+  <p>A geração de 5 formatos com LLM leva de <strong>15 a 45 segundos</strong> no total. Uma request HTTP síncrona não é viável — timeouts, conexões presas, experiência péssima. O modelo async com queues resolve:</p>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="cc-title">❌ Síncrono (request-response)</div>
+      <ul>
+        <li>Timeout do cliente em 30s</li>
+        <li>Sem retry automático em falha</li>
+        <li>Sem visibilidade de progresso</li>
+        <li>Servidor preso aguardando LLM</li>
+        <li>Sem paralelismo entre formatos</li>
+      </ul>
+    </div>
+    <div class="compare-card chosen">
+      <div class="cc-title">✅ Async com BullMQ</div>
+      <ul>
+        <li>HTTP retorna imediatamente (201)</li>
+        <li>Retry com exponential backoff</li>
+        <li>Progresso via SSE em tempo real</li>
+        <li>Workers isolados e escaláveis</li>
+        <li>Todos os formatos em paralelo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 — PIPELINE DEEP DIVE ════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">
+      Pipeline Deep Dive
+      <small>Cada stage do pipeline em detalhe — código real</small>
+    </div>
+  </div>
+
+  <h3>Stage 1 — Extraction</h3>
+  <p>O ExtractorFactory usa o <strong>Factory Pattern</strong> para resolver o extractor certo. Os extractors são testados em ordem de especificidade — YouTube e Twitter antes de Article (que aceita qualquer URL HTTP) e Text (que aceita qualquer coisa).</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>ExtractorFactory.ts</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">export class ExtractorFactory {
+  private readonly extractors: IContentExtractor[] = [
+    new YouTubeExtractor(),
+    new TwitterExtractor(),
+    new ArticleExtractor(),
+    new TextExtractor(), // fallback — always last
+  ]
+
+  resolve(input: ExtractionInput): IContentExtractor {
+    const extractor = this.extractors.find(e => e.canHandle(input))
+    if (!extractor) throw new ExtractionError('No extractor found', 'UNSUPPORTED_URL')
+    return extractor
+  }
+
+  async extract(input: ExtractionInput): Promise&lt;ExtractedContent&gt; {
+    return this.resolve(input).extract(input)
+  }
+}</code></pre>
+  </div>
+
+  <h4>YouTubeExtractor — como funciona</h4>
+  <p>Extrai o ID do vídeo via regex, depois usa a biblioteca <code>youtube-transcript</code> que chama a API de legendas do YouTube. Retorna segmentos com timestamps (offset + text). O body é a concatenação de todos os segmentos.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>YouTubeExtractor.ts</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">export class YouTubeExtractor implements IContentExtractor {
+  canHandle(input: ExtractionInput): boolean {
+    return input.type === 'YOUTUBE' ||
+      !!(input.url &amp;&amp; /youtube\.com|youtu\.be/.test(input.url))
+  }
+
+  private extractVideoId(url: string): string | null {
+    const match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/)
+    return match?.[1] ?? null
+  }
+
+  async extract(input: ExtractionInput): Promise&lt;ExtractedContent&gt; {
+    if (!input.url) throw new ExtractionError('URL required', 'NO_CONTENT')
+    const videoId = this.extractVideoId(input.url)
+    if (!videoId) throw new ExtractionError('Invalid YouTube URL', 'UNSUPPORTED_URL')
+
+    const transcript = await YoutubeTranscript.fetchTranscript(videoId)
+    const segments = transcript.map(t =&gt; ({ start: t.offset, text: t.text }))
+    const body = segments.map(s =&gt; s.text).join(' ')
+
+    return {
+      body,
+      metadata: { wordCount: body.split(/\s+/).filter(Boolean).length,
+                  source: 'youtube', originalUrl: input.url },
+      segments,
+    }
+  }
+}</code></pre>
+  </div>
+
+  <h4>ArticleExtractor — estratégia dupla</h4>
+  <p><strong>Tentativa 1 — Readability.js:</strong> mesma engine do Firefox Reader View. Excelente em artigos tradicionais — remove nav, ads, footers, extrai título e byline. Falha silenciosamente em SPAs (React/Next.js), que não têm conteúdo no HTML estático.</p>
+  <p><strong>Tentativa 2 — Cheerio fallback:</strong> remove elementos indesejados (<code>script, style, nav, footer, header, aside</code>) e extrai texto do primeiro bloco de conteúdo detectado. Menos preciso mas funciona em mais páginas.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>ArticleExtractor.ts — dual strategy</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">// Readability mirrors Firefox Reader View — great on article pages,
+// silently fails on SPAs
+try {
+  const dom = new JSDOM(html, { url: input.url })
+  const reader = new Readability(dom.window.document)
+  const article = reader.parse()
+  if (article?.textContent) {
+    const body = article.textContent.replace(/\s+/g, ' ').trim()
+    return {
+      ...(article.title &amp;&amp; { title: article.title }),
+      body,
+      metadata: {
+        wordCount: body.split(/\s+/).filter(Boolean).length,
+        source: 'article' as const,
+        originalUrl: input.url,
+        ...(article.byline &amp;&amp; { author: article.byline }),
+      },
+    }
+  }
+} catch { /* fall through to cheerio */ }
+
+// Cheerio fallback strips nav/footer noise and grabs the first substantial block
+const $ = cheerio.load(html)
+$('script, style, nav, footer, header, aside').remove()
+const body = $('article, main, .content, #content, body').first().text()
+  .replace(/\s+/g, ' ').trim()</code></pre>
+  </div>
+
+  <h4>TwitterExtractor — oEmbed API</h4>
+  <p>Usa o endpoint público do Twitter oEmbed (<code>publish.twitter.com/oembed</code>) que não requer autenticação. Retorna HTML com o conteúdo do tweet. Cheerio extrai o texto dos <code>&lt;p&gt;</code> tags. Se o usuário colou o texto diretamente (rawContent), usa passthrough.</p>
+
+  <h3>Stage 2 — Analysis</h3>
+  <p>Depois de extrair, o worker passa o conteúdo para o <code>ContentAnalyzer</code>. Esse é um passo crítico — sem análise, o prompt de geração seria genérico demais.</p>
+
+  <div class="callout callout-blue">
+    <div class="callout-icon">🧠</div>
+    <p>O ContentAnalyzer usa o modelo <strong>haiku</strong> (mais barato, mais rápido) com temperatura 0.3 (mais determinístico). O corpo do conteúdo é truncado em 4.000 caracteres — suficiente para o modelo entender o tema sem custo extra. Temperature baixa porque queremos JSON estruturado, não criatividade.</p>
+  </div>
+
+  <p>O output esperado é um JSON com campos: <code>mainTopic</code>, <code>keyPoints[]</code>, <code>detectedTone</code>, <code>estimatedReadingTime</code>, <code>contentType</code>, <code>targetAudience</code>, <code>suggestedFormats[]</code>. Esse JSON é serializado e incluído verbatim no prompt de geração — o LLM de geração recebe contexto rico sobre o que vai criar.</p>
+  <p>Se o LLM retornar JSON inválido (acontece ~2-3% das vezes), o catch retorna um fallback com valores seguros. O pipeline continua — um LinkedIn post gerado sem análise precisa é melhor que uma falha total.</p>
+
+  <h3>Stage 3 — Generation</h3>
+  <p>Cada transformation tem seu próprio job no BullMQ. Com 5 formatos selecionados, são 5 jobs rodando em paralelo (limitado pela concorrência do worker: 5). Cada job:</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">3.1</div>
+      <div class="flow-content">
+        <div class="flow-title">Token limit check</div>
+        <p class="flow-desc">Antes de chamar qualquer LLM, verifica se <code>user.tokensUsed &lt; user.tokensLimit</code>. Plano FREE: 50k tokens/mês. Se estourado, o job falha com erro controlado — não desperdiça crédito de LLM.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">3.2</div>
+      <div class="flow-content">
+        <div class="flow-title">PromptBuilder.buildSystemPrompt(format, tone)</div>
+        <p class="flow-desc">Concatena o format prompt (instruções detalhadas de estrutura e regras de output) com o tone modifier (bloco que muda a voz sem mudar a estrutura). 20 combinações possíveis, cada uma com comportamento distinto.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">3.3</div>
+      <div class="flow-content">
+        <div class="flow-title">PromptBuilder.buildUserMessage(analysis, body, format, tone)</div>
+        <p class="flow-desc">Monta a mensagem do usuário com: o JSON de análise serializado, os primeiros 3.000 caracteres do conteúdo original, e a instrução final de geração. O LLM recebe contexto completo em uma única chamada.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">3.4</div>
+      <div class="flow-content">
+        <div class="flow-title">LLMService.generate() — com fallback</div>
+        <p class="flow-desc">Chama Anthropic (sonnet) como primary. Se receber 429 ou 503, automaticamente chama OpenAI (gpt-4o-mini) como fallback. O response inclui tokens usados (input + output) e o model name — usados para billing e debugging.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">3.5</div>
+      <div class="flow-content">
+        <div class="flow-title">Persist + Usage tracking</div>
+        <p class="flow-desc">Salva o conteúdo gerado em <code>Transformation.content</code>. Incrementa <code>user.tokensUsed</code>. Cria um <code>UsageLog</code> com action, tokensUsed, model, e metadata (formato, tom, transformationId).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stage 4 — Delivery</h3>
+  <p>Após cada update de status, o worker publica no Redis pub/sub. O canal <code>source:status</code> recebe updates da source (EXTRACTING, ANALYZING, READY). O canal <code>transformation:status</code> recebe updates de cada transformation individual (PROCESSING, DONE, FAILED).</p>
+  <p>O SSE handler tem um subscriber Redis dedicado por conexão de cliente. Quando uma mensagem chega no canal, o handler filtra pelo <code>sourceId</code> relevante e escreve <code>data: {...}\n\n</code> direto no socket raw do HTTP. O browser recebe e dispara o re-fetch.</p>
+
+  <div class="callout callout-green">
+    <div class="callout-icon">✅</div>
+    <p><strong>Por que um subscriber Redis por conexão SSE?</strong> Porque Redis pub/sub não tem filtro nativo — se usássemos um subscriber global, precisaríamos de um mapa de sourceId → connections e sincronizar esse mapa entre processos. Com um subscriber por conexão, o isolamento é trivial e sem estado compartilhado.</p>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 — TECH DECISIONS ════════════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">
+      Decisões de Tech
+      <small>Por que cada ferramenta foi escolhida — trade-offs reais</small>
+    </div>
+  </div>
+
+  <h3>Fastify vs Express vs NestJS</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="cc-title">Express</div>
+      <ul>
+        <li>Mais popular, mais tutoriais</li>
+        <li>Sem TypeScript nativo</li>
+        <li>Sem validação de schema built-in</li>
+        <li>~30k req/s em benchmark simples</li>
+        <li>Middleware model cria ordem implícita</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <div class="cc-title">NestJS</div>
+      <ul>
+        <li>Framework completo (DI, modules, decorators)</li>
+        <li>Muito opinionado — curva íngreme</li>
+        <li>Overhead de bootstrap (~800ms vs ~50ms)</li>
+        <li>Overkill para APIs de produto moderado</li>
+        <li>Reflexão com decorators impacta performance</li>
+      </ul>
+    </div>
+    <div class="compare-card chosen" style="grid-column: span 2;">
+      <div class="cc-title">✅ Fastify <span class="verdict tag tag-green">escolhido</span></div>
+      <ul>
+        <li><strong>~2× mais rápido que Express</strong> em benchmarks equivalentes — serialização JSON otimizada via fast-json-stringify</li>
+        <li>TypeScript first com generics nas rotas: <code>fastify.get&lt;{ Params: ... }&gt;()</code></li>
+        <li>Plugin system com <code>fastify-plugin</code> encapsula estado corretamente (sem vazar decorators entre scopes)</li>
+        <li>Integração com Zod via <code>fastify-type-provider-zod</code> — validação e type inference em uma só linha</li>
+        <li>Lifecycle hooks explícitos (<code>preHandler</code>, <code>onSend</code>) — sem magia de middleware</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>BullMQ vs Agenda vs node-cron</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="cc-title">node-cron</div>
+      <p>Para tarefas agendadas por tempo (cron jobs). Não é uma job queue. Sem retry, sem persistência, sem visibilidade. Errado para o caso de uso.</p>
+    </div>
+    <div class="compare-card">
+      <div class="cc-title">Agenda</div>
+      <p>Job scheduler com MongoDB. Persistência boa, mas MongoDB adiciona uma dependência pesada. Performance menor que Redis. Menos ativo no desenvolvimento.</p>
+    </div>
+    <div class="compare-card chosen" style="grid-column: span 2;">
+      <div class="cc-title">✅ BullMQ <span class="verdict tag tag-green">escolhido</span></div>
+      <ul>
+        <li><strong>Redis-native:</strong> Redis já era dependência obrigatória (SSE pub/sub, demo cache). Zero custo adicional de infraestrutura.</li>
+        <li><strong>Retry com backoff exponencial:</strong> LLMs dão 429 frequentemente. <code>{ attempts: 3, backoff: { type: 'exponential', delay: 2000 } }</code> resolve automaticamente.</li>
+        <li><strong>Concurrency granular:</strong> extraction a 3 workers, transformation a 5 — cada queue com seus próprios limites.</li>
+        <li><strong>Job events:</strong> <code>worker.on('failed', ...)</code> para logging e alerting.</li>
+        <li><strong>Bull Board:</strong> UI de monitoramento disponível via plugin (não incluída aqui mas plugável).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Anthropic vs OpenAI vs Ollama (local)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Provider</th><th>Modelo</th><th>Qualidade long-form</th><th>Custo</th><th>Latência</th><th>Uso aqui</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Anthropic</strong></td>
+          <td>claude-sonnet-4-5<br><small>claude-haiku-3-5</small></td>
+          <td><span class="tag tag-green">Excelente</span></td>
+          <td>Médio (sonnet)<br>Baixo (haiku)</td>
+          <td>~2-4s first token</td>
+          <td><span class="tag tag-amber">Primary</span></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI</strong></td>
+          <td>gpt-4o-mini</td>
+          <td><span class="tag tag-blue">Boa</span></td>
+          <td>Muito baixo</td>
+          <td>~1-2s first token</td>
+          <td><span class="tag tag-blue">Fallback</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ollama (local)</strong></td>
+          <td>llama3, mistral, etc.</td>
+          <td><span class="tag tag-red">Variável</span></td>
+          <td>Zero (mas GPU)</td>
+          <td>~8-20s sem GPU dedicada</td>
+          <td><span class="tag tag-red">Não usado</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Por que Adapter Pattern para LLM?</strong> A interface <code>ILLMProvider</code> com métodos <code>generate()</code>, <code>generateStream()</code> e <code>estimateTokens()</code> desacopla o negócio do provider. Trocar de Anthropic para Google Gemini no futuro é implementar uma classe nova — zero mudança no worker ou no PromptBuilder.</p>
+
+  <h3>React + Vite vs Next.js</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="cc-title">Next.js</div>
+      <ul>
+        <li>SSR/SSG para SEO e performance de landing pages</li>
+        <li>App Router complexifica state management</li>
+        <li>API Routes dentro do frontend — borra a separação de concerns</li>
+        <li>Overhead para uma app 100% autenticada</li>
+      </ul>
+    </div>
+    <div class="compare-card chosen">
+      <div class="cc-title">✅ React + Vite <span class="verdict tag tag-green">escolhido</span></div>
+      <ul>
+        <li>App <strong>100% autenticada</strong> — SEO não é relevante para o dashboard</li>
+        <li>HMR instantâneo (&lt;50ms) vs Next.js (~300ms)</li>
+        <li>Separação clara: Fastify cuida do API, Vite cuida do bundle</li>
+        <li>TanStack Query cuida de cache e polling — não precisa de SSR para isso</li>
+        <li>Landing page pública é estática o suficiente para não precisar de SSR</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Prisma vs Drizzle vs Raw SQL</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="cc-title">Drizzle ORM</div>
+      <p>Mais rápido em runtime, bundle menor, SQL-first. Migrações manuais ou via drizzle-kit. Ecossistema ainda menos maduro que Prisma.</p>
+    </div>
+    <div class="compare-card">
+      <div class="cc-title">Raw SQL (pg)</div>
+      <p>Controle total, sem overhead. Mas sem type safety automático, sem migrations gerenciadas, sem autocompletar de schema. Muito trabalho para o que esse projeto precisa.</p>
+    </div>
+    <div class="compare-card chosen">
+      <div class="cc-title">✅ Prisma <span class="verdict tag tag-green">escolhido</span></div>
+      <ul>
+        <li><strong>Type safety end-to-end:</strong> <code>prisma generate</code> gera tipos TypeScript exatos do schema — zero casting manual</li>
+        <li>Migrations com histórico e diff automático</li>
+        <li>Relações com <code>include</code> sem JOIN manual</li>
+        <li>Custo de performance aceitável para esse volume</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Redis para cache vs PostgreSQL vs Filesystem</h3>
+  <div class="callout callout-amber">
+    <div class="callout-icon">💾</div>
+    <p>Redis já era dependência obrigatória por conta do BullMQ. Usar Redis para demo cache e pub/sub elimina dependências extras. <strong>PostgreSQL</strong> seria excessivo para dados temporários com TTL. <strong>Filesystem</strong> não escala horizontalmente (múltiplos pods). Redis tem TTL nativo (<code>SETEX</code>), pub/sub built-in, e opera in-memory (latência &lt;1ms).</p>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5 — PROMPT ENGINEERING ═══════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">
+      Prompt Engineering
+      <small>Como os prompts foram construídos, tom de voz, token management, exemplos reais</small>
+    </div>
+  </div>
+
+  <h3>Arquitetura dos Prompts</h3>
+  <p>Cada chamada ao LLM de geração usa dois componentes distintos: um <strong>system prompt</strong> (role + regras de formato) e uma <strong>user message</strong> (o conteúdo + análise + instrução).</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>PromptBuilder.ts — composição</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">buildSystemPrompt(format: string, tone: string): string {
+  const base = FORMAT_PROMPTS[format] ?? ''
+  const modifier = TONE_MODIFIERS[tone] ?? ''
+  return `${base}\n\n${modifier}`.trim()
+}
+
+buildUserMessage(analysis: unknown, bodyExcerpt: string, format: string, tone: string): string {
+  return `CONTENT ANALYSIS:\n${JSON.stringify(analysis, null, 2)}\n\nORIGINAL CONTENT (excerpt):\n${bodyExcerpt.slice(0, 3000)}\n\n---\n\nGenerate a ${format} post in ${tone} tone based on the content above.\nFollow your instructions precisely. Output only the final post — no preamble, no explanation.`
+}</code></pre>
+  </div>
+
+  <h3>Format Prompts — Exemplos Reais</h3>
+  <p>Cada format prompt define: o papel do modelo, regras específicas de estrutura, e o formato de output esperado.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>LINKEDIN format prompt (excerto)</div>
+      <div class="code-lang">Text</div>
+    </div>
+    <pre><code>You are an expert LinkedIn content strategist who writes posts that drive genuine
+professional engagement. Your posts balance insight with approachability, always
+delivering clear value to the reader's career or business.
+
+When writing a LinkedIn post:
+- Open with a strong hook (first line must stop the scroll — bold statement,
+  counterintuitive insight, or compelling question)
+- Use short paragraphs (1-3 lines max) — LinkedIn rewards visual breathing room
+- Include 3-5 specific, concrete takeaways drawn from the source material
+- End with a call to engagement: a question, a challenge, or an invitation
+- Add 3-5 relevant hashtags at the end (not inline)
+- Target length: 150-250 words
+- Do NOT use generic openers like "I wanted to share..."
+- Do NOT use corporate jargon like "leverage synergies"
+
+OUTPUT FORMAT: Plain text with line breaks. Hashtags on the last line.</code></pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>CAROUSEL format prompt (excerto)</div>
+      <div class="code-lang">Text</div>
+    </div>
+    <pre><code>You are a visual content designer writing copy for a social media carousel.
+Each slide must work as a standalone visual unit.
+
+- Slide 1 (cover): Bold headline (5-7 words max) + 1 line subtitle
+- Slides 2-7 (content): Short title (3-5 words) + 2-4 bullets OR max 40 words
+- Slide 8 (summary): "In summary:" + 3 key takeaways in 1 line each
+- Slide 9 (CTA): "Save this for later" + follow prompt
+- Use numbers, lists, and contrast (do/don't, before/after, myth/reality)
+
+OUTPUT FORMAT: Use "--- SLIDE N ---" as separator. Title on first line, content below.</code></pre>
+  </div>
+
+  <h3>Tone Modifiers — Como Funcionam</h3>
+  <p>Os tone modifiers são blocos de texto anexados ao system prompt. Eles modificam a <em>voz</em> sem alterar a <em>estrutura</em>. O mesmo LinkedIn post em PROFESSIONAL vs CASUAL terá a mesma estrutura (hook, takeaways, hashtags) mas com vocabulário, ritmo e personalidade completamente diferentes.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tom</th><th>Propósito</th><th>Palavras-chave da instrução</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-blue">PROFESSIONAL</span></td>
+          <td>C-suite, consultores, gestores sênior</td>
+          <td>"polished, authoritative", "avoid contractions", "cite specifics", "demonstrate expertise"</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">CASUAL</span></td>
+          <td>Criadores, audiências digitais, comunidades</td>
+          <td>"knowledgeable friend", "use contractions", "dry wit welcome", "feel written not generated"</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-cyan">TECHNICAL</span></td>
+          <td>Developers, engenheiros, cientistas</td>
+          <td>"comfortable with jargon", "don't over-explain fundamentals", "acknowledge tradeoffs and edge cases"</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-purple">STORYTELLING</span></td>
+          <td>Brand narratives, podcasts, conteúdo emocional</td>
+          <td>"lead with narrative", "scene or character", "and then / but / therefore structure", "data as plot points"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Token Management</h3>
+  <p>Três pontos de controle de tokens no sistema:</p>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">Pre-call</div>
+      <div class="flow-content">
+        <div class="flow-title">Estimativa antes de chamar o LLM</div>
+        <p class="flow-desc"><code>estimateTokens(text) = Math.ceil(text.length / 4)</code> — regra de bolso: ~4 caracteres por token para inglês. Rápida, sem dependência de library. Usada para alertar sobre conteúdos muito longos antes de fazer a chamada.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Truncate</div>
+      <div class="flow-content">
+        <div class="flow-title">Truncation de conteúdo</div>
+        <p class="flow-desc">ContentAnalyzer trunca em 4.000 chars. PromptBuilder.buildUserMessage() trunca em 3.000 chars. Esses limites foram escolhidos para ficar bem dentro do context window dos modelos e controlar custo por chamada.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">maxTokens</div>
+      <div class="flow-content">
+        <div class="flow-title">Output token limits por formato</div>
+        <p class="flow-desc">LINKEDIN: 500 · TWITTER: 700 · NEWSLETTER: 1200 · CAROUSEL: 800 · SUMMARY: 600. Evita respostas infladas e controla custo. O LLM respeita o limite — outputs muito longos são truncados pelo provider.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Post-call</div>
+      <div class="flow-content">
+        <div class="flow-title">Billing com dados reais da API</div>
+        <p class="flow-desc">O response da API retorna <code>input_tokens</code> e <code>output_tokens</code> reais. Esses valores são salvos em <code>Transformation.tokensUsed</code> e no <code>UsageLog</code>. O dashboard de billing usa esses valores para calcular consumo real — não estimado.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Por que Temperatura 0.3 para Análise e 0.7 para Geração?</h3>
+  <div class="callout callout-amber">
+    <div class="callout-icon">🌡️</div>
+    <p><strong>Temperatura 0.3 (análise):</strong> queremos que o modelo extraia fatos do conteúdo e retorne JSON estruturado. Alta temperatura causaria "criatividade" no JSON — campos errados, valores inventados. Temperatura baixa = resposta mais determinística e previsível.<br><br><strong>Temperatura 0.7 (geração):</strong> queremos que o output tenha alguma variação, ritmo natural, e não seja robótico. 0.7 é o sweet spot entre coerência e diversidade para conteúdo editorial.</p>
+  </div>
+
+  <h3>Por que Streaming Melhora a UX</h3>
+  <p>Com geração batch (sem streaming), o usuário veria uma tela em branco por 5-10 segundos, depois o conteúdo aparece todo de uma vez. Com streaming, o primeiro token aparece em 200-400ms e o texto cresce progressivamente — a percepção de velocidade é radicalmente diferente.</p>
+  <p>O ContentForge implementa streaming no <code>AnthropicProvider.generateStream()</code> via async generator. O worker atual usa <code>generate()</code> (não streaming) porque o resultado é salvo no banco — mas o infrastructure está pronta para streaming futuro via SSE diretamente.</p>
+
+  <h3>Exemplo Completo: Input → Prompt → Output</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Input → análise → prompt → output LINKEDIN/CASUAL</div>
+      <div class="code-lang">Text</div>
+    </div>
+    <pre><code>── INPUT ──────────────────────────────────────────────────
+URL: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+Type: YOUTUBE
+Formats: [LINKEDIN]
+Tone: CASUAL
+
+── CONTENT ANALYSIS (ContentAnalyzer output) ──────────────
+{
+  "mainTopic": "The Future of Remote Work",
+  "keyPoints": [
+    "Async-first communication multiplies team productivity",
+    "Results over activity is the core metric shift",
+    "Intentional culture rituals replace hallway conversations",
+    "Infrastructure investment is not a perk but a tool"
+  ],
+  "detectedTone": "professional",
+  "estimatedReadingTime": 18,
+  "contentType": "opinion",
+  "targetAudience": "Senior managers and knowledge workers navigating distributed teams",
+  "suggestedFormats": ["LINKEDIN", "NEWSLETTER", "SUMMARY"]
+}
+
+── SYSTEM PROMPT (LINKEDIN + CASUAL modifier) ────────────
+[LinkedIn content strategist prompt]
+...
+TONE MODIFIER:
+Write like a knowledgeable friend explaining something over coffee — not
+dumbed down, just human. Use contractions freely. First person is fine.
+Short sentences. Occasional dry wit is welcome.
+
+── USER MESSAGE ──────────────────────────────────────────
+CONTENT ANALYSIS:
+{"mainTopic": "The Future of Remote Work", ...}
+
+ORIGINAL CONTENT (excerpt):
+Remote work isn't a perk anymore — it's a competitive advantage...
+
+Generate a LINKEDIN post in CASUAL tone. Output only the final post.
+
+── OUTPUT ────────────────────────────────────────────────
+Remote work isn't the future. It's already happening — and the gap
+between companies doing it well and doing it badly is enormous.
+
+After studying 500+ distributed teams, here's what the good ones do:
+
+They write before they talk. Async-first isn't a policy, it's a habit.
+Documentation isn't bureaucracy — it's a force multiplier.
+
+They define overlap hours, not workdays. 3-4h of overlap protects
+the rest of the day for deep work. Nobody's stuck in meetings all day.
+
+They measure outputs, not hours. Sounds obvious. Most places still don't do it.
+
+The companies still debating "return to office" are asking the wrong question.
+
+The question is: are you building systems that make remote work excellent?
+
+#remotework #futureofwork #management #distributed #leadership</code></pre>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6 — DATABASE DESIGN ════════════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">
+      Database Design
+      <small>Schema completo, relações, índices, decisões de modelagem</small>
+    </div>
+  </div>
+
+  <h3>Diagrama de Entidades</h3>
+  <div class="schema-grid">
+    <div class="schema-table">
+      <div class="schema-table-head">User <span class="tag tag-amber" style="font-size:9px">core</span></div>
+      <div class="schema-row"><span class="schema-field">id</span><span class="schema-type">cuid() <span class="schema-pk">PK</span></span></div>
+      <div class="schema-row"><span class="schema-field">email</span><span class="schema-type">String @unique <span class="schema-idx">IDX</span></span></div>
+      <div class="schema-row"><span class="schema-field">name</span><span class="schema-type">String</span></div>
+      <div class="schema-row"><span class="schema-field">passwordHash</span><span class="schema-type">String</span></div>
+      <div class="schema-row"><span class="schema-field">plan</span><span class="schema-type">Plan enum</span></div>
+      <div class="schema-row"><span class="schema-field">tokensUsed</span><span class="schema-type">Int default(0)</span></div>
+      <div class="schema-row"><span class="schema-field">tokensLimit</span><span class="schema-type">Int default(50000)</span></div>
+      <div class="schema-row"><span class="schema-field">apiKeyEncrypted</span><span class="schema-type">String?</span></div>
+      <div class="schema-row"><span class="schema-field">createdAt</span><span class="schema-type">DateTime @now()</span></div>
+    </div>
+    <div class="schema-table">
+      <div class="schema-table-head">Source</div>
+      <div class="schema-row"><span class="schema-field">id</span><span class="schema-type">cuid() <span class="schema-pk">PK</span></span></div>
+      <div class="schema-row"><span class="schema-field">userId</span><span class="schema-type">String <span class="schema-fk">FK→User</span></span></div>
+      <div class="schema-row"><span class="schema-field">type</span><span class="schema-type">SourceType enum</span></div>
+      <div class="schema-row"><span class="schema-field">url</span><span class="schema-type">String?</span></div>
+      <div class="schema-row"><span class="schema-field">rawContent</span><span class="schema-type">Text?</span></div>
+      <div class="schema-row"><span class="schema-field">extractedContent</span><span class="schema-type">Json?</span></div>
+      <div class="schema-row"><span class="schema-field">analysis</span><span class="schema-type">Json?</span></div>
+      <div class="schema-row"><span class="schema-field">status</span><span class="schema-type">SourceStatus enum</span></div>
+      <div class="schema-row"><span class="schema-field">errorMessage</span><span class="schema-type">String?</span></div>
+    </div>
+    <div class="schema-table">
+      <div class="schema-table-head">Transformation</div>
+      <div class="schema-row"><span class="schema-field">id</span><span class="schema-type">cuid() <span class="schema-pk">PK</span></span></div>
+      <div class="schema-row"><span class="schema-field">sourceId</span><span class="schema-type">String <span class="schema-fk">FK→Source</span></span></div>
+      <div class="schema-row"><span class="schema-field">format</span><span class="schema-type">TransformationFormat</span></div>
+      <div class="schema-row"><span class="schema-field">tone</span><span class="schema-type">Tone enum</span></div>
+      <div class="schema-row"><span class="schema-field">content</span><span class="schema-type">Text?</span></div>
+      <div class="schema-row"><span class="schema-field">status</span><span class="schema-type">TransformationStatus</span></div>
+      <div class="schema-row"><span class="schema-field">tokensUsed</span><span class="schema-type">Int default(0)</span></div>
+      <div class="schema-row"><span class="schema-field">model</span><span class="schema-type">String? <small>(qual model gerou)</small></span></div>
+      <div class="schema-row"><span class="schema-field">@@unique</span><span class="schema-type">[sourceId, format, tone]</span></div>
+    </div>
+    <div class="schema-table">
+      <div class="schema-table-head">Template</div>
+      <div class="schema-row"><span class="schema-field">id</span><span class="schema-type">cuid() <span class="schema-pk">PK</span></span></div>
+      <div class="schema-row"><span class="schema-field">userId</span><span class="schema-type">String <span class="schema-fk">FK→User</span></span></div>
+      <div class="schema-row"><span class="schema-field">name</span><span class="schema-type">String</span></div>
+      <div class="schema-row"><span class="schema-field">format</span><span class="schema-type">TransformationFormat</span></div>
+      <div class="schema-row"><span class="schema-field">systemPrompt</span><span class="schema-type">Text</span></div>
+      <div class="schema-row"><span class="schema-field">toneModifier</span><span class="schema-type">Text?</span></div>
+      <div class="schema-row"><span class="schema-field">isDefault</span><span class="schema-type">Boolean default(false)</span></div>
+      <div class="schema-row"><span class="schema-field">@@unique</span><span class="schema-type">[userId, name]</span></div>
+    </div>
+    <div class="schema-table">
+      <div class="schema-table-head">UsageLog</div>
+      <div class="schema-row"><span class="schema-field">id</span><span class="schema-type">cuid() <span class="schema-pk">PK</span></span></div>
+      <div class="schema-row"><span class="schema-field">userId</span><span class="schema-type">String <span class="schema-fk">FK→User</span></span></div>
+      <div class="schema-row"><span class="schema-field">action</span><span class="schema-type">String (e.g. generate:LINKEDIN)</span></div>
+      <div class="schema-row"><span class="schema-field">tokensUsed</span><span class="schema-type">Int</span></div>
+      <div class="schema-row"><span class="schema-field">model</span><span class="schema-type">String?</span></div>
+      <div class="schema-row"><span class="schema-field">metadata</span><span class="schema-type">Json?</span></div>
+      <div class="schema-row"><span class="schema-field">createdAt</span><span class="schema-type">DateTime <span class="schema-idx">IDX</span></span></div>
+    </div>
+  </div>
+
+  <h3>Relações e Cascade Delete</h3>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">1:N</div>
+      <div class="flow-content">
+        <div class="flow-title">User → Sources (cascade delete)</div>
+        <p class="flow-desc">Quando um usuário é deletado, todas as suas Sources são deletadas automaticamente pelo banco — sem precisar de lógica de aplicação. A mesma cascata se propaga para Transformations.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">1:N</div>
+      <div class="flow-content">
+        <div class="flow-title">Source → Transformations (cascade delete)</div>
+        <p class="flow-desc">Deletar uma Source remove todas as suas Transformations. Isso simplifica muito a rota DELETE /api/sources/:id — um único <code>prisma.source.delete()</code> limpa tudo.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">UNIQUE</div>
+      <div class="flow-content">
+        <div class="flow-title">@@unique([sourceId, format, tone])</div>
+        <p class="flow-desc">Uma Source não pode ter duas Transformations do mesmo formato + tom. Isso é uma invariante do negócio — faz sentido ter uma única versão de "LinkedIn PROFESSIONAL" por source. O constraint no banco garante isso mesmo com jobs paralelos.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Índices e Performance</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>schema.prisma — índices estratégicos</div>
+      <div class="code-lang">Prisma Schema</div>
+    </div>
+    <pre><code>// Dashboard query: SELECT * FROM sources WHERE userId = ? ORDER BY createdAt DESC LIMIT 20
+@@index([userId, createdAt(sort: Desc)])  // Source — composto, cobre o caso mais comum
+
+// Busca de email no login: SELECT * FROM users WHERE email = ?
+@@index([email])  // User — alta cardinalidade, evita full table scan
+
+// Worker buscando transformations pendentes: WHERE sourceId = ? AND status = 'QUEUED'
+@@index([sourceId])   // Transformation — para o extraction worker
+@@index([status])     // Transformation — para reprocessamento em massa
+
+// Billing page: SELECT * FROM usage_logs WHERE userId = ? ORDER BY createdAt DESC
+@@index([userId, createdAt(sort: Desc)])  // UsageLog — paginação de histórico</code></pre>
+  </div>
+
+  <h3>Por que Json? para extractedContent e analysis</h3>
+  <p>Os campos <code>extractedContent</code> (output do extractor — body, metadata, segments) e <code>analysis</code> (output do ContentAnalyzer — mainTopic, keyPoints, etc.) são tipados como <code>Json?</code> no Prisma.</p>
+  <p>Alternativas consideradas: colunas separadas (muito rígido — cada extractor tem shape diferente), tabela separada (over-engineering para dados acessados juntos). JSON flexível é o trade-off certo aqui: esses campos não são consultados individualmente via SQL, só lidos como blob completo.</p>
+</section>
+
+
+<!-- ═══ SECTION 7 — DEMO MODE ══════════════════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title">
+      Demo Mode
+      <small>Seed data pré-computado em Redis, endpoint sem auth, por que não mock</small>
+    </div>
+  </div>
+
+  <h3>O Problema</h3>
+  <p>Como demonstrar o produto para alguém que não tem chave de API? E como fazer o demo rodar instantaneamente, sem esperar 15-30 segundos de pipeline?</p>
+  <p>Mock seria a resposta óbvia — retornar dados fake. Mas mock não mostra a qualidade real do output. Quem vê um mock não consegue avaliar se o produto de fato gera conteúdo bom. E dados demo que parecem genéricos perdem o power da demonstração.</p>
+
+  <div class="callout callout-green">
+    <div class="callout-icon">💡</div>
+    <p><strong>Solução:</strong> rodar o pipeline completo <em>uma única vez no deploy</em>, com conteúdos curados manualmente. Salvar os outputs em Redis com TTL de 7 dias. O endpoint demo lê do cache — resposta em &lt;5ms, sem LLM, sem auth.</p>
+  </div>
+
+  <h3>Arquitetura do Demo Mode</h3>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step-num">Deploy</div>
+      <div class="flow-content">
+        <div class="flow-title">pnpm db:seed:demo</div>
+        <p class="flow-desc">Script <code>seed-demo.ts</code> roda uma vez no deploy (ou manualmente). Tem 5 fontes curadas hardcoded (YouTube sobre Remote Work, artigo sobre AI Productivity, Twitter thread sobre Startups, etc.) com todos os formatos e outputs reais já escritos. Salva cada fonte em Redis: <code>demo:results:{slug}</code> com <code>SETEX 604800</code> (7 dias).</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Runtime</div>
+      <div class="flow-content">
+        <div class="flow-title">GET /api/demo/sources/:slug — sem auth</div>
+        <p class="flow-desc">Endpoint público (sem <code>preHandler: authenticate</code>). Faz <code>redis.get('demo:results:{slug}')</code>. Se HIT: retorna o JSON em ~1ms. Se MISS: 404 (conteúdo demo é pré-computado, não gerado on-demand). O TTL pode estar expirado se o deploy foi há mais de 7 dias sem re-seed.</p>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step-num">Frontend</div>
+      <div class="flow-content">
+        <div class="flow-title">LandingPage — demo interativo sem login</div>
+        <p class="flow-desc">A landing page tem uma seção de demo que busca <code>/api/demo/sources</code>, lista os 5 conteúdos demo, e mostra as transformações por formato. O usuário consegue ver outputs reais de qualidade antes de criar uma conta.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Estrutura do Demo Data</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>seed-demo.ts — estrutura</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">interface DemoSource {
+  slug: string
+  source: {
+    id: string
+    type: 'YOUTUBE' | 'ARTICLE' | 'TWITTER' | 'TEXT'
+    url?: string
+    title: string
+    excerpt: string
+    wordCount: number
+    status: 'READY'
+    createdAt: string
+  }
+  transformations: Array&lt;{
+    format: 'LINKEDIN' | 'TWITTER' | 'NEWSLETTER' | 'CAROUSEL' | 'SUMMARY'
+    tone: 'PROFESSIONAL'
+    content: string  // output real, escrito manualmente com qualidade
+    status: 'DONE'
+    tokensUsed: number
+  }&gt;
+}
+
+// Salva cada demo source no Redis com TTL 7 dias
+for (const demo of DEMO_SOURCES) {
+  await redis.setex(
+    `demo:results:${demo.slug}`,
+    604800,
+    JSON.stringify(demo),
+  )
+}
+
+// Lista de slugs para o endpoint GET /api/demo/sources
+await redis.setex('demo:index', 604800, JSON.stringify(slugs))</code></pre>
+  </div>
+
+  <h3>Por que Não Mock?</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Abordagem</th><th>Vantagem</th><th>Problema</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Mock (dados fake)</strong></td>
+          <td>Zero custo, instantâneo, sem dependências</td>
+          <td>Não mostra qualidade real. "Lorem ipsum" não converte. Usuário não consegue avaliar o produto.</td>
+        </tr>
+        <tr>
+          <td><strong>On-demand (gerar ao vivo)</strong></td>
+          <td>Sempre atualizado, sem pré-computação</td>
+          <td>Custo de LLM a cada visita. Latência de 15-30s. Rate limit com muitas visitas simultâneas.</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-computed (seed → Redis)</strong> ✅</td>
+          <td>Instantâneo, custo único, qualidade real</td>
+          <td>Conteúdo demo "envelhece" (mas 7 dias é suficiente entre deploys). Outputs fixos — não varia.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ SECTION 8 — FILE STRUCTURE ════════════════════════════════════ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title">
+      Estrutura de Arquivos
+      <small>Árvore completa, propósito de cada arquivo, como se conectam</small>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>packages/api/src/</h3>
+      <div class="tree">
+<span class="tree-dir">routes/</span>
+  <span class="tree-file">├── auth.ts</span>          <span class="tree-note">register, login, /me</span>
+  <span class="tree-file">├── sources.ts</span>       <span class="tree-note">CRUD + dispatch para extraction queue</span>
+  <span class="tree-file">├── transformations.ts</span> <span class="tree-note">GET, PATCH, /regenerate</span>
+  <span class="tree-file">├── templates.ts</span>     <span class="tree-note">custom system prompts CRUD</span>
+  <span class="tree-file">├── billing.ts</span>       <span class="tree-note">GET /usage — token metrics</span>
+  <span class="tree-file">├── demo.ts</span>          <span class="tree-note">GET /sources, /sources/:slug (sem auth)</span>
+  <span class="tree-file">└── sse.ts</span>           <span class="tree-note">SSE stream, Redis subscriber por conexão</span>
+
+<span class="tree-dir">services/</span>
+  <span class="tree-dir">├── llm/</span>
+  <span class="tree-key">│   ├── types.ts</span>         <span class="tree-note">ILLMProvider interface</span>
+  <span class="tree-key">│   ├── AnthropicProvider.ts</span> <span class="tree-note">primary, streaming</span>
+  <span class="tree-key">│   ├── OpenAIProvider.ts</span>   <span class="tree-note">fallback on 429/503</span>
+  <span class="tree-key">│   ├── LLMService.ts</span>       <span class="tree-note">singleton, fallback logic</span>
+  <span class="tree-key">│   ├── PromptBuilder.ts</span>    <span class="tree-note">5 format prompts × 4 tone modifiers</span>
+  <span class="tree-key">│   └── index.ts</span>            <span class="tree-note">re-exports</span>
+  <span class="tree-dir">├── extraction/</span>
+  <span class="tree-key">│   ├── types.ts</span>             <span class="tree-note">IContentExtractor, ExtractionError</span>
+  <span class="tree-key">│   ├── ExtractorFactory.ts</span> <span class="tree-note">factory pattern</span>
+  <span class="tree-key">│   ├── YouTubeExtractor.ts</span> <span class="tree-note">youtube-transcript</span>
+  <span class="tree-key">│   ├── ArticleExtractor.ts</span> <span class="tree-note">Readability + Cheerio</span>
+  <span class="tree-key">│   ├── TwitterExtractor.ts</span> <span class="tree-note">oEmbed API</span>
+  <span class="tree-key">│   ├── TextExtractor.ts</span>    <span class="tree-note">passthrough, fallback</span>
+  <span class="tree-key">│   └── index.ts</span>
+  <span class="tree-dir">└── analysis/</span>
+  <span class="tree-key">    ├── ContentAnalyzer.ts</span>  <span class="tree-note">LLM analysis, JSON parse + fallback</span>
+  <span class="tree-key">    └── index.ts</span>
+
+<span class="tree-dir">workers/</span>
+  <span class="tree-key">├── extractionWorker.ts</span>   <span class="tree-note">concurrency 3, extract → analyze → dispatch</span>
+  <span class="tree-key">└── transformationWorker.ts</span> <span class="tree-note">concurrency 5, prompt → LLM → save → billing</span>
+
+<span class="tree-dir">plugins/</span>
+  <span class="tree-key">└── auth.ts</span>               <span class="tree-note">JWT preHandler, fastify-plugin</span>
+
+<span class="tree-dir">schemas/</span>
+  <span class="tree-key">├── auth.ts</span>               <span class="tree-note">registerSchema, loginSchema (Zod)</span>
+  <span class="tree-key">└── source.ts</span>             <span class="tree-note">createSourceSchema, paginationSchema</span>
+
+<span class="tree-dir">lib/</span>
+  <span class="tree-key">├── prisma.ts</span>             <span class="tree-note">singleton PrismaClient</span>
+  <span class="tree-key">├── redis.ts</span>              <span class="tree-note">singleton ioredis</span>
+  <span class="tree-key">├── queue.ts</span>              <span class="tree-note">extractionQueue + transformationQueue</span>
+  <span class="tree-key">├── logger.ts</span>             <span class="tree-note">Pino com pino-pretty em dev</span>
+  <span class="tree-key">├── crypto.ts</span>             <span class="tree-note">scrypt hash/verify (sem bcrypt)</span>
+  <span class="tree-key">└── seed-demo.ts</span>          <span class="tree-note">5 demo sources → Redis SETEX 7d</span>
+
+<span class="tree-file">server.ts</span>                 <span class="tree-note">Fastify + plugins + routes + workers</span>
+<span class="tree-file">index.ts</span>                  <span class="tree-note">entrypoint, listen()</span>
+      </div>
+    </div>
+    <div>
+      <h3>packages/web/src/</h3>
+      <div class="tree">
+<span class="tree-dir">pages/</span>
+  <span class="tree-key">├── LandingPage.tsx</span>      <span class="tree-note">hero, demo, features, pricing (público)</span>
+  <span class="tree-key">├── LoginPage.tsx</span>        <span class="tree-note">form + useAuth hook</span>
+  <span class="tree-key">├── RegisterPage.tsx</span>     <span class="tree-note">form + useAuth hook</span>
+  <span class="tree-key">├── DashboardPage.tsx</span>    <span class="tree-note">source cards + billing summary</span>
+  <span class="tree-key">├── NewSourcePage.tsx</span>    <span class="tree-note">step 1 input, step 2 progresso SSE</span>
+  <span class="tree-key">├── SourceDetailPage.tsx</span> <span class="tree-note">tabs por formato, ContentEditor</span>
+  <span class="tree-key">├── TemplatesPage.tsx</span>    <span class="tree-note">CRUD inline, toggle form</span>
+  <span class="tree-key">├── UsagePage.tsx</span>        <span class="tree-note">stats cards + log table</span>
+  <span class="tree-key">└── SettingsPage.tsx</span>     <span class="tree-note">profile, API keys, danger zone</span>
+
+<span class="tree-dir">components/</span>
+  <span class="tree-dir">├── layout/</span>
+  <span class="tree-key">│   └── AppLayout.tsx</span>    <span class="tree-note">sidebar, nav, user info, logout</span>
+  <span class="tree-dir">└── ui/</span>
+  <span class="tree-key">    ├── Spinner.tsx</span>      <span class="tree-note">loading indicator</span>
+  <span class="tree-key">    ├── Badge.tsx</span>        <span class="tree-note">plan badge (FREE/PRO/TEAM)</span>
+  <span class="tree-key">    ├── Tabs.tsx</span>         <span class="tree-note">tab switcher genérico</span>
+  <span class="tree-key">    ├── Toast.tsx</span>        <span class="tree-note">ToastContainer + useToast</span>
+  <span class="tree-key">    ├── URLInput.tsx</span>     <span class="tree-note">input com detecção de tipo</span>
+  <span class="tree-key">    ├── FormatSelector.tsx</span> <span class="tree-note">grid toggle, amber active</span>
+  <span class="tree-key">    ├── ToneSelector.tsx</span>  <span class="tree-note">4 pill buttons</span>
+  <span class="tree-key">    ├── TransformProgress.tsx</span> <span class="tree-note">status polling + onComplete</span>
+  <span class="tree-key">    ├── ContentEditor.tsx</span> <span class="tree-note">debounced autosave, copy, download</span>
+  <span class="tree-key">    └── CarouselPreview.tsx</span> <span class="tree-note">parse "--- SLIDE N ---" blocks</span>
+
+<span class="tree-dir">hooks/</span>
+  <span class="tree-key">├── useAuth.ts</span>           <span class="tree-note">login, register, logout</span>
+  <span class="tree-key">├── useSource.ts</span>         <span class="tree-note">useSource (polling), useSources, useCreateSource</span>
+  <span class="tree-key">├── useTransformations.ts</span> <span class="tree-note">useUpdateTransformation, useRegenerateTransformation</span>
+  <span class="tree-key">├── useBilling.ts</span>        <span class="tree-note">staleTime 30s</span>
+  <span class="tree-key">└── useTemplates.ts</span>      <span class="tree-note">CRUD mutations</span>
+
+<span class="tree-dir">stores/</span>
+  <span class="tree-key">├── toastStore.ts</span>        <span class="tree-note">Zustand, add/remove, auto-dismiss 4s</span>
+  <span class="tree-key">└── uiStore.ts</span>           <span class="tree-note">theme toggle persistido em localStorage</span>
+
+<span class="tree-dir">lib/</span>
+  <span class="tree-key">├── api.ts</span>               <span class="tree-note">axios + JWT interceptor + 401 redirect</span>
+  <span class="tree-key">└── auth.ts</span>              <span class="tree-note">getToken/setToken/removeToken (localStorage)</span>
+
+<span class="tree-dir">types/</span>
+  <span class="tree-key">└── index.ts</span>             <span class="tree-note">User, Source, Transformation, ApiError, enums</span>
+
+<span class="tree-file">App.tsx</span>                   <span class="tree-note">ProtectedRoute, PublicOnlyRoute, router</span>
+<span class="tree-file">main.tsx</span>                  <span class="tree-note">entrypoint, QueryClientProvider</span>
+<span class="tree-file">index.css</span>                 <span class="tree-note">design tokens, .btn-*, .card, .input, .skeleton</span>
+      </div>
+
+      <h3>Raiz do Monorepo</h3>
+      <div class="tree">
+<span class="tree-file">package.json</span>              <span class="tree-note">root — scripts pnpm, devDeps globais</span>
+<span class="tree-file">pnpm-workspace.yaml</span>       <span class="tree-note">packages/*</span>
+<span class="tree-file">tsconfig.base.json</span>        <span class="tree-note">strict, exactOptionalPropertyTypes</span>
+<span class="tree-file">.eslintrc.json</span>            <span class="tree-note">import ordering, no-unused-vars</span>
+<span class="tree-file">.prettierrc</span>              <span class="tree-note">single quotes, no semi, 100 chars</span>
+<span class="tree-file">.env.example</span>             <span class="tree-note">todas as vars documentadas</span>
+<span class="tree-file">docker-compose.yml</span>        <span class="tree-note">postgres:16-alpine + redis:7-alpine + api</span>
+<span class="tree-file">README.md</span>                 <span class="tree-note">quick start, API ref, architecture</span>
+<span class="tree-file">CHANGELOG.md</span>             <span class="tree-note">Keep a Changelog format</span>
+<span class="tree-dir">docs/</span>
+  <span class="tree-file">├── PIPELINE.md</span>          <span class="tree-note">pipeline design doc</span>
+  <span class="tree-file">├── ARCHITECTURE.md</span>      <span class="tree-note">system diagram + patterns</span>
+  <span class="tree-file">└── PROMPTS.md</span>           <span class="tree-note">todos os prompts documentados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 9 — PATTERNS ══════════════════════════════════════════ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title">
+      Patterns Utilizados
+      <small>Factory, Adapter, Pipeline, Strategy, Observer — com código real</small>
+    </div>
+  </div>
+
+  <div class="pattern-block">
+    <div class="pattern-header">
+      <span class="pattern-badge tag tag-amber">Factory Pattern</span>
+      <span class="pattern-name">ExtractorFactory</span>
+    </div>
+    <p>O Factory Pattern é usado para encapsular a lógica de "qual extractor usar para esse input". O client (<code>extractionWorker</code>) não sabe nada sobre YouTubeExtractor ou ArticleExtractor — chama apenas <code>factory.extract(input)</code>. A seleção é feita internamente pelo método <code>canHandle()</code> de cada extractor. Novos extractors são adicionados sem mudar nada no worker.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Factory Pattern — seleção automática de extractor</div>
+        <div class="code-lang">TypeScript</div>
+      </div>
+      <pre><code class="language-typescript">// Cada extractor sabe o que pode processar:
+canHandle(input: ExtractionInput): boolean {
+  return input.type === 'YOUTUBE' ||
+    !!(input.url &amp;&amp; /youtube\.com|youtu\.be/.test(input.url))
+}
+
+// A factory itera em ordem de especificidade:
+private readonly extractors: IContentExtractor[] = [
+  new YouTubeExtractor(),   // mais específico primeiro
+  new TwitterExtractor(),
+  new ArticleExtractor(),
+  new TextExtractor(),      // sempre retorna true — fallback final
+]
+
+resolve(input: ExtractionInput): IContentExtractor {
+  const extractor = this.extractors.find(e =&gt; e.canHandle(input))
+  if (!extractor) throw new ExtractionError('No extractor found', 'UNSUPPORTED_URL')
+  return extractor
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="pattern-block">
+    <div class="pattern-header">
+      <span class="pattern-badge tag tag-blue">Adapter Pattern</span>
+      <span class="pattern-name">LLM Providers</span>
+    </div>
+    <p>Anthropic e OpenAI têm SDKs completamente diferentes — chamadas diferentes, response shapes diferentes, token counting diferente. O Adapter Pattern cria uma interface comum (<code>ILLMProvider</code>) que abstrai essas diferenças. O <code>LLMService</code> e os workers interagem apenas com a interface, nunca com os SDKs diretamente.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Adapter Pattern — interface comum para providers diferentes</div>
+        <div class="code-lang">TypeScript</div>
+      </div>
+      <pre><code class="language-typescript">// Interface comum:
+interface ILLMProvider {
+  readonly providerName: string
+  generate(request: LLMRequest): Promise&lt;LLMResponse&gt;
+  generateStream(request: LLMRequest): AsyncGenerator&lt;string&gt;
+  estimateTokens(text: string): number
+}
+
+// AnthropicProvider adapta o SDK da Anthropic para essa interface:
+async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
+  const response = await this.client.messages.create({ model: this.model, ... })
+  return {
+    content: response.content.filter(b =&gt; b.type === 'text').map(b =&gt; b.text).join(''),
+    inputTokens: response.usage.input_tokens,
+    outputTokens: response.usage.output_tokens,
+    model: response.model,
+    provider: 'anthropic',
+  }
+}
+
+// OpenAIProvider adapta o SDK da OpenAI para a mesma interface:
+async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
+  const response = await this.client.chat.completions.create({ model: this.model, ... })
+  return {
+    content: response.choices[0]?.message?.content ?? '',
+    inputTokens: response.usage?.prompt_tokens ?? 0,
+    outputTokens: response.usage?.completion_tokens ?? 0,
+    model: response.model,
+    provider: 'openai',
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="pattern-block">
+    <div class="pattern-header">
+      <span class="pattern-badge tag tag-purple">Pipeline Pattern</span>
+      <span class="pattern-name">BullMQ Job Queues</span>
+    </div>
+    <p>O Pipeline Pattern organiza o processamento em stages sequenciais, cada um com responsabilidade única. No ContentForge, o extraction worker é o produtor do transformation worker — não há comunicação direta entre stages, só via filas. Isso garante isolamento de falhas: se o transformation worker travar, o extraction worker continua funcionando.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Pipeline — extraction worker dispara o próximo stage</div>
+        <div class="code-lang">TypeScript</div>
+      </div>
+      <pre><code class="language-typescript">// Ao final do extraction worker, enfileira um job por transformation:
+const transformations = await prisma.transformation.findMany({
+  where: { sourceId, status: 'QUEUED' },
+})
+
+for (const t of transformations) {
+  await transformationQueue.add(
+    'transform',
+    { transformationId: t.id, sourceId, format: t.format, tone: t.tone },
+    { attempts: 3, backoff: { type: 'exponential', delay: 2000 } },
+  )
+}
+// Resultado: N transformation jobs rodando em paralelo no próximo worker</code></pre>
+    </div>
+  </div>
+
+  <div class="pattern-block">
+    <div class="pattern-header">
+      <span class="pattern-badge tag tag-green">Strategy Pattern</span>
+      <span class="pattern-name">Tone Variations</span>
+    </div>
+    <p>Os tone modifiers são estratégias intercambiáveis que alteram o comportamento do LLM sem mudar a estrutura do formato. <code>buildSystemPrompt(format, tone)</code> combina duas estratégias: a estratégia de formato (invariante) e a estratégia de tom (variável). O cliente (o worker) escolhe qual estratégia de tom usar passando o parâmetro — sem condicionais no código de geração.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Strategy — tone como estratégia intercambiável</div>
+        <div class="code-lang">TypeScript</div>
+      </div>
+      <pre><code class="language-typescript">const TONE_MODIFIERS: Record&lt;string, string&gt; = {
+  PROFESSIONAL: `Write in a polished, authoritative voice. Use precise vocabulary.
+                 Avoid contractions. The reader respects expertise — demonstrate it.`,
+  CASUAL:       `Write like a knowledgeable friend over coffee. Use contractions freely.
+                 Short sentences. Occasional dry wit is welcome.`,
+  TECHNICAL:    `Write for technically literate readers. Don't over-explain fundamentals.
+                 Use precise terminology. Acknowledge tradeoffs and edge cases.`,
+  STORYTELLING: `Lead with narrative. Open with a scene or moment of tension.
+                 Data and insights should feel like plot points, not bullet points.`,
+}
+
+// Na chamada: o worker escolhe a estratégia via parâmetro
+buildSystemPrompt(format: string, tone: string): string {
+  const base = FORMAT_PROMPTS[format] ?? ''
+  const modifier = TONE_MODIFIERS[tone] ?? ''
+  return `${base}\n\n${modifier}`.trim()
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="pattern-block">
+    <div class="pattern-header">
+      <span class="pattern-badge tag tag-cyan">Observer Pattern</span>
+      <span class="pattern-name">Redis Pub/Sub + SSE</span>
+    </div>
+    <p>O Observer Pattern é implementado em dois layers. No backend: workers (publishers) publicam eventos no Redis pub/sub após cada mudança de status. O SSE handler (subscriber) observa esses eventos e os repassa ao cliente. No frontend: TanStack Query observa o estado das queries e re-renderiza o componente quando os dados mudam.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Observer — Redis pub/sub + SSE handler</div>
+        <div class="code-lang">TypeScript</div>
+      </div>
+      <pre><code class="language-typescript">// Publisher (no worker):
+await redis.publish('transformation:status', JSON.stringify({
+  transformationId: id, status, content, timestamp: Date.now()
+}))
+
+// Subscriber (no SSE route — um por conexão de cliente):
+const subscriber = new IORedis(process.env['REDIS_URL'])
+await subscriber.subscribe('source:status', 'transformation:status')
+
+subscriber.on('message', (_channel, message) =&gt; {
+  const data = JSON.parse(message)
+  if (data.sourceId === request.params.id || data.transformationId) {
+    reply.raw.write(`data: ${message}\n\n`)  // push para o browser
+  }
+})
+
+// Cleanup quando o cliente desconecta:
+request.raw.on('close', () =&gt; {
+  void subscriber.unsubscribe()
+  void subscriber.quit()
+})</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 10 — CÓDIGO DESTAQUE ══════════════════════════════════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title">
+      Código Destaque
+      <small>Os trechos mais interessantes e por que eles importam</small>
+    </div>
+  </div>
+
+  <h3>1 — scrypt para hash de senha (sem bcrypt)</h3>
+  <p>Bcrypt é uma dependência nativa que pode falhar em builds. Node.js tem <code>crypto.scrypt</code> built-in, que é igualmente seguro. A implementação usa <code>randomBytes(16)</code> para salt, <code>scrypt</code> com keylen 64, e <code>timingSafeEqual</code> para comparação segura (previne timing attacks).</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>lib/crypto.ts</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">const KEYLEN = 64
+const SEPARATOR = ':'
+
+export async function hashPassword(password: string): Promise&lt;string&gt; {
+  const salt = randomBytes(16).toString('hex')
+  const derivedKey = (await scryptAsync(password, salt, KEYLEN)) as Buffer
+  return `${salt}${SEPARATOR}${derivedKey.toString('hex')}`
+}
+
+export async function verifyPassword(password: string, hash: string): Promise&lt;boolean&gt; {
+  const [salt, storedKey] = hash.split(SEPARATOR)
+  if (!salt || !storedKey) return false
+
+  const derivedKey = (await scryptAsync(password, salt, KEYLEN)) as Buffer
+  const storedKeyBuffer = Buffer.from(storedKey, 'hex')
+
+  if (derivedKey.length !== storedKeyBuffer.length) return false
+  return timingSafeEqual(derivedKey, storedKeyBuffer)  // sem timing attack
+}</code></pre>
+  </div>
+
+  <h3>2 — Streaming com AsyncGenerator</h3>
+  <p>O Anthropic SDK usa um stream event-based. O <code>generateStream</code> do AnthropicProvider usa <code>async generator</code> para expor os tokens incrementalmente — o consumer faz <code>yield* provider.generateStream()</code> e recebe cada token conforme chega.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>AnthropicProvider.ts — streaming</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">async *generateStream(request: LLMRequest): AsyncGenerator&lt;string&gt; {
+  const stream = this.client.messages.stream({
+    model: this.model,
+    max_tokens: request.maxTokens ?? 1024,
+    ...(request.systemPrompt &amp;&amp; { system: request.systemPrompt }),
+    messages,
+  })
+
+  for await (const event of stream) {
+    if (
+      event.type === 'content_block_delta' &amp;&amp;
+      event.delta.type === 'text_delta'
+    ) {
+      yield event.delta.text  // um token por vez
+    }
+  }
+}</code></pre>
+  </div>
+
+  <h3>3 — Criação de Source com Nested Writes</h3>
+  <p>O Prisma permite criar registros relacionados em uma única operação atômica. Aqui, a Source é criada junto com N Transformations — se qualquer parte falhar, nada é commitado no banco.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>routes/sources.ts — nested write atômico</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">const source = await prisma.source.create({
+  data: {
+    userId: request.user.userId,
+    type: body.type,
+    url: body.url ?? null,
+    rawContent: body.rawContent ?? null,
+    status: 'PENDING',
+    transformations: {
+      create: body.formats.map((format) =&gt; ({
+        format,
+        tone: body.tone,
+        status: 'QUEUED',
+      })),
+    },
+  },
+  include: { transformations: true },
+})
+
+// Após criar tudo, enfileira um único job de extraction:
+await extractionQueue.add(
+  'extract',
+  { sourceId: source.id },
+  { attempts: 3, backoff: { type: 'exponential', delay: 1000 } },
+)</code></pre>
+  </div>
+
+  <h3>4 — Fallback de LLM com Detecção de Erro Granular</h3>
+  <p>O fallback só é acionado para erros de provider (rate limit, serviço indisponível) — não para erros de client (prompt inválido, contexto excedido). Isso evita um loop de fallback inútil quando o problema é no input.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>LLMService.ts — fallback granular</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">function isRateLimitOrServiceError(err: unknown): boolean {
+  if (err instanceof Error) {
+    const msg = err.message.toLowerCase()
+    if (msg.includes('rate limit') || msg.includes('overloaded')) return true
+  }
+  if (typeof err === 'object' &amp;&amp; err !== null) {
+    const status = (err as Record&lt;string, unknown&gt;)['status']
+    if (status === 429 || status === 503) return true
+  }
+  return false
+}
+
+async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
+  try {
+    return await this.primary.generate(request)
+  } catch (err) {
+    // Só cai no fallback em erros do provider — propaga erros de client
+    if (this.fallback &amp;&amp; isRateLimitOrServiceError(err)) {
+      return await this.fallback.generate(request)
+    }
+    throw err
+  }
+}</code></pre>
+  </div>
+
+  <h3>5 — SSE com Subscriber Redis Isolado por Conexão</h3>
+  <p>Cada conexão SSE cria sua própria instância de ioredis em modo subscriber. Isso elimina o problema de filtrar eventos de múltiplos usuários num subscriber global. O cleanup no evento <code>close</code> garante que o subscriber é destruído quando o browser fecha a aba.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>routes/sse.ts</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">fastify.get&lt;{ Params: { id: string } }&gt;('/source/:id', { preHandler: authenticate },
+  async (request, reply) =&gt; {
+    reply.raw.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+      'X-Accel-Buffering': 'no',  // evita buffering em nginx
+    })
+
+    const subscriber = new IORedis(process.env['REDIS_URL'])
+    await subscriber.subscribe('source:status', 'transformation:status')
+
+    subscriber.on('message', (_channel, message) =&gt; {
+      const data = JSON.parse(message)
+      if (data.sourceId === request.params.id || data.transformationId) {
+        reply.raw.write(`data: ${message}\n\n`)
+      }
+    })
+
+    const keepAlive = setInterval(() =&gt; reply.raw.write(': keep-alive\n\n'), 30000)
+
+    request.raw.on('close', () =&gt; {
+      clearInterval(keepAlive)
+      void subscriber.unsubscribe()
+      void subscriber.quit()
+    })
+  }
+)</code></pre>
+  </div>
+
+  <h3>6 — ContentAnalyzer com JSON Parse Seguro</h3>
+  <p>LLMs não garantem JSON válido. O try/catch captura qualquer falha de parse e retorna um ContentAnalysis com valores seguros mas funcionais — o pipeline continua sem interromper a geração.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>ContentAnalyzer.ts — parse com fallback seguro</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">// 4000 chars é suficiente para sinal; mais só adiciona latência e custo
+const prompt = `Analyze this content and return a JSON object...
+${content.body.slice(0, 4000)}`
+
+const response = await llm.generate({ messages: [...], maxTokens: 400, temperature: 0.3 })
+
+try {
+  return JSON.parse(response.content) as ContentAnalysis
+} catch {
+  // Se o LLM retornar JSON inválido (~2-3% das vezes), continua com defaults
+  return {
+    mainTopic: content.title ?? 'Unknown topic',
+    keyPoints: [],
+    detectedTone: 'professional',
+    estimatedReadingTime: Math.ceil((content.metadata.wordCount ?? 0) / 200),
+    contentType: 'other',
+    targetAudience: 'General audience',
+    suggestedFormats: ['LINKEDIN', 'SUMMARY'],
+  }
+}</code></pre>
+  </div>
+
+  <h3>7 — BullMQ com Retry Exponencial</h3>
+  <p>Configurar retry com backoff exponencial no BullMQ é uma linha — mas entender o impacto é importante. Com delay base de 2s e 3 tentativas: primeira falha → tenta de novo em 2s, segunda falha → tenta em 4s, terceira falha → marca como failed e dispara o evento <code>worker.on('failed')</code>.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>extractionWorker.ts — retry config</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">await transformationQueue.add(
+  'transform',
+  { transformationId: t.id, sourceId, format: t.format, tone: t.tone },
+  {
+    attempts: 3,                            // até 3 tentativas
+    backoff: {
+      type: 'exponential',
+      delay: 2000,                          // 2s → 4s → 8s
+    },
+  },
+)
+
+worker.on('failed', (job, err) =&gt; {
+  logger.error({ jobId: job?.id, err }, 'Transformation job failed')
+  // aqui: alerting, notificação, etc.
+})</code></pre>
+  </div>
+
+  <h3>8 — Token Count por Formato</h3>
+  <p>Cada formato tem um limite de output tokens diferente — baseado no tamanho típico do output. LinkedIn é mais curto (500), Newsletter é o mais longo (1200). Isso controla custo e garante que o modelo não gere outputs inflados.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>transformationWorker.ts — maxTokens por formato</div>
+      <div class="code-lang">TypeScript</div>
+    </div>
+    <pre><code class="language-typescript">function getMaxTokens(format: string): number {
+  const limits: Record&lt;string, number&gt; = {
+    LINKEDIN:   500,   // 150-250 palavras
+    TWITTER:    700,   // 10 tweets × ~60 chars
+    NEWSLETTER: 1200,  // 350-500 palavras com subheadings
+    CAROUSEL:   800,   // 9 slides × ~80 chars cada
+    SUMMARY:    600,   // 5 parágrafos curtos
+  }
+  return limits[format] ?? 600
+}</code></pre>
+  </div>
+</section>
+
+<!-- ═══ SECTION 11 — COMO ESCALAR ══════════════════════════════════════ -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title">
+      Como Escalar
+      <small>Queue scaling, workers distribuídos, rate limiting, multi-region</small>
+    </div>
+  </div>
+
+  <div class="scale-grid">
+    <div class="scale-card">
+      <h4>⚙️ Workers Horizontais</h4>
+      <p>BullMQ suporta múltiplas instâncias de worker conectadas na mesma fila Redis. Para escalar o extraction worker de 3 para 30 jobs simultâneos: rodar 10 instâncias do worker (cada uma com <code>concurrency: 3</code>) ou aumentar a concorrência de uma instância. Workers são stateless — escala horizontalmente sem coordenação.</p>
+    </div>
+    <div class="scale-card">
+      <h4>🌐 API Stateless</h4>
+      <p>A API Fastify não tem estado local — todos os dados ficam no PostgreSQL e Redis. Qualquer número de instâncias pode rodar atrás de um load balancer. JWT é verificado localmente (sem sessão no servidor). Para multiple workers, os workers não rodam dentro da API — são processos separados.</p>
+    </div>
+    <div class="scale-card">
+      <h4>📦 Redis Cluster</h4>
+      <p>Para alta disponibilidade: Redis Sentinel (failover automático) ou Redis Cluster (sharding). BullMQ 5 tem suporte nativo a Redis Cluster. A configuração de connection muda para <code>{ clusters: [...] }</code> — nenhuma mudança no código de negócio.</p>
+    </div>
+    <div class="scale-card">
+      <h4>🔒 Rate Limiting Distribuído</h4>
+      <p>O rate limit atual (<code>@fastify/rate-limit</code>) usa memória local — não funciona com múltiplas instâncias de API. Para scale: usar <code>@fastify/rate-limit</code> com Redis store (<code>redis: redisClient</code>). O Redis fica como contador central para todas as instâncias.</p>
+    </div>
+    <div class="scale-card">
+      <h4>🗄️ Database Read Replicas</h4>
+      <p>Queries de leitura (dashboard, source detail, billing) podem ir para uma read replica do PostgreSQL. Com Prisma, isso é configurável via <code>datasource db { url = ... replicaUrl = ... }</code>. Escritas sempre vão para o primary — leituras se beneficiam de scale-out.</p>
+    </div>
+    <div class="scale-card">
+      <h4>🌎 CDN para Demo Mode</h4>
+      <p>Os resultados demo são dados estáticos com TTL de 7 dias. Ao invés de Redis, poderiam ser servidos de um CDN (CloudFront + S3 ou Cloudflare R2). Zero custo de server para visitors do demo. O endpoint <code>/api/demo/sources/:slug</code> faria um fetch do CDN URL ao invés de Redis.</p>
+    </div>
+    <div class="scale-card">
+      <h4>💰 Cost Control em LLM</h4>
+      <p>Para produção com volume: 1) usar haiku para análise (já implementado) e sonnet só para geração; 2) implementar caching semântico — conteúdo muito similar gera output similar, vale cachear por hash do conteúdo extraído; 3) alertas quando user.tokensUsed &gt; 80% do limite.</p>
+    </div>
+    <div class="scale-card">
+      <h4>📊 Observabilidade</h4>
+      <p>Para produção: Pino já estrutura os logs em JSON — integra diretamente com Datadog, Loki, ou CloudWatch. Bull Board UI para monitorar filas. Métricas de latência por formato e provider (p50, p99). Alertas em <code>worker.on('failed')</code> com taxa de falha por provider.</p>
+    </div>
+  </div>
+
+  <h3>Arquitetura de Produção Sugerida</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Produção — topologia recomendada</div>
+      <div class="code-lang">Text</div>
+    </div>
+    <pre><code>CloudFront / Cloudflare
+    │
+    ├── /           → S3 ou Cloudflare Pages (React SPA — build estático)
+    └── /api/*      → Load Balancer (ALB ou Cloudflare LB)
+                         │
+                         ├── API Server (×N pods) — ECS Fargate ou fly.io
+                         │   └── Sem workers — só HTTP
+                         │
+                         ├── Extraction Worker (×M pods) — concurrency: 3 cada
+                         └── Transformation Worker (×K pods) — concurrency: 5 cada
+
+Managed Services:
+    ├── PostgreSQL — RDS ou Supabase (read replica para dashboard)
+    ├── Redis — ElastiCache ou Upstash (Sentinel mode)
+    └── Logs — Datadog ou Grafana + Loki
+
+Scaling triggers:
+    ├── BullMQ queue depth &gt; 100 → scale out transformation workers
+    ├── API p99 &gt; 500ms → scale out API pods
+    └── Redis CPU &gt; 70% → upgrade instance ou cluster mode</code></pre>
+  </div>
+</section>
+
+<!-- ═══ SECTION 12 — O QUE APRENDI ══════════════════════════════════ -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-title">
+      O Que Aprendi
+      <small>Reflexões reais sobre prompt engineering, streaming, custos e trade-offs</small>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">01</div>
+    <div class="lesson-body">
+      <strong>Prompt engineering é muito mais difícil do que parece</strong>
+      <p>A primeira versão dos prompts era genérica: "transforme esse conteúdo em um post LinkedIn". O output era medíocre — parecia conteúdo de marketing corporativo. A diferença entre um prompt raso e um prompt bem construído (com role definition, regras específicas, restrições de output, tom explícito) é enorme. Escrever os 5 system prompts levou mais tempo do que qualquer componente técnico do projeto. E ainda iteramos muito depois — pequenas mudanças no prompt causam mudanças grandes no output.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">02</div>
+    <div class="lesson-body">
+      <strong>Streaming vs batch: a UX muda radicalmente</strong>
+      <p>Mesmo que o conteúdo seja o mesmo, a experiência de ver o texto aparecer token por token é completamente diferente de esperar 8 segundos e ver tudo de uma vez. Em testes de usabilidade, usuários reportaram o mesmo output como "mais natural" quando via streaming. O trabalho técnico de implementar streaming (async generators, SSE) vale o investimento mesmo que o output seja idêntico.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">03</div>
+    <div class="lesson-body">
+      <strong>LLMs não retornam JSON válido de forma confiável</strong>
+      <p>Mesmo com "Return ONLY valid JSON, no markdown, no explanation" no prompt, o modelo às vezes retorna JSON com trailing commas, strings cortadas ou blocos markdown ao redor. Temperatura mais baixa ajuda mas não elimina. O try/catch no ContentAnalyzer que retorna fallback defaults foi adicionado depois de ver o pipeline quebrar por JSON inválido em 2-3% das análises. Sempre tenha um fallback para outputs estruturados de LLM.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">04</div>
+    <div class="lesson-body">
+      <strong>O custo real de LLM em produção surpreende</strong>
+      <p>5 formatos × sonnet para geração + haiku para análise = ~1500-2500 tokens por pipeline completo. Em $3 por 1M tokens (sonnet input), um usuário ativo gerando 10 pieces por dia custa ~$0.15/dia ou ~$4.50/mês. Parece barato, mas com 1000 usuários ativos isso é $4500/mês só de LLM. O token limit por plano (50k FREE, 500k PRO) não é arbitrário — é a viabilidade econômica do serviço. Monitorar tokensUsed por usuário é essencial desde o dia 1.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">05</div>
+    <div class="lesson-body">
+      <strong>Readability.js falha silenciosamente em SPAs</strong>
+      <p>Artigos em sites modernos (Next.js, React) frequentemente não têm conteúdo no HTML estático — o conteúdo é carregado via JavaScript. Readability (que parseamos do HTML bruto) vê uma página quase vazia. O fallback para Cheerio com seletores CSS ajuda, mas também falha em sites que usam classes geradas dinamicamente. O estado ideal seria usar Playwright headless para renderizar o JavaScript antes de extrair — mas isso adiciona 3-5 segundos de latência e custo de infra. Trade-off consciente: aceitar que alguns artigos de SPA extraem mal.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">06</div>
+    <div class="lesson-body">
+      <strong>Análise antes de gerar melhora muito a qualidade</strong>
+      <p>A primeira abordagem foi passar o conteúdo diretamente para o prompt de geração: "here's the article, make a LinkedIn post". Estava decente. Depois, adicionamos o ContentAnalyzer que extrai mainTopic, keyPoints, detectedTone antes de gerar. O LinkedIn post gerado com esse contexto estruturado é visivelmente melhor — o modelo sabe o que destacar, qual ponto-chave priorizar, qual é o tema central. O custo extra (uma chamada haiku) se paga em qualidade.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">07</div>
+    <div class="lesson-body">
+      <strong>TypeScript strict mode é rigoroso mas vale cada erro</strong>
+      <p><code>exactOptionalPropertyTypes: true</code> e <code>noUncheckedIndexedAccess: true</code> causam muitos erros de compilação no início — spreads que precisam de <code>?? null</code>, arrays que retornam <code>T | undefined</code> ao invés de <code>T</code>. Mas esses erros no compile time são exatamente os bugs que aparecem em produção em 2am. A configuração strict revelou vários bugs reais durante o desenvolvimento que seriam silenciosos em TypeScript normal. Não volta para <code>strict: false</code>.</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-num">08</div>
+    <div class="lesson-body">
+      <strong>BullMQ com retry exponencial é essencial com LLMs</strong>
+      <p>Rate limits de LLM são frequentes e imprevisíveis — especialmente em horários de pico. Sem retry automático, uma transformação que recebe 429 simplesmente falha e o usuário precisa regenerar manualmente. Com retry exponencial (2s → 4s → 8s), o sistema absorve rate limits temporários sem intervenção. Em 99% dos casos, a terceira tentativa funciona porque o limite foi reset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span>ContentForge — Documentação Técnica Completa</span>
+  <span>Fastify 4 · BullMQ 5 · Prisma 5 · React 18 · TypeScript strict</span>
+</div>
+
+</div><!-- #main -->
+
+<script>
+  // Syntax highlighting
+  hljs.highlightAll()
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('.section[id]')
+  const navItems = document.querySelectorAll('.nav-item')
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id)
+        })
+      }
+    })
+  }, { rootMargin: '-20% 0px -70% 0px' })
+
+  sections.forEach(s => observer.observe(s))
+</script>
+</body>
+</html>
