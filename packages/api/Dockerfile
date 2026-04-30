@@ -17,7 +17,8 @@ RUN pnpm install --frozen-lockfile --filter @contentforge/api
 # Copy source
 COPY packages/api ./packages/api
 
-# Build
+# Generate Prisma client then compile TypeScript
+RUN pnpm --filter @contentforge/api exec prisma generate
 RUN pnpm --filter @contentforge/api run build
 
 # Production stage
@@ -29,11 +30,12 @@ RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY packages/api/package.json ./packages/api/
+COPY --from=base /app/packages/api/prisma ./packages/api/prisma
 
 RUN pnpm install --frozen-lockfile --filter @contentforge/api
+RUN pnpm --filter @contentforge/api exec prisma generate
 
 COPY --from=base /app/packages/api/dist ./packages/api/dist
-COPY --from=base /app/packages/api/prisma ./packages/api/prisma
 
 WORKDIR /app/packages/api
 EXPOSE 3001
