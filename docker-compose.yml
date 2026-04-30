@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: contentforge
       POSTGRES_PASSWORD: contentforge_dev
     ports:
-      - '5432:5432'
+      - '19499:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -20,7 +20,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - '6379:6379'
+      - '55806:6379'
     volumes:
       - redis_data:/data
     healthcheck:
@@ -34,13 +34,13 @@ services:
       context: .
       dockerfile: packages/api/Dockerfile
     ports:
-      - '3001:3001'
+      - '15192:15192'
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://contentforge:contentforge_dev@postgres:5432/contentforge
       REDIS_URL: redis://redis:6379
       JWT_SECRET: change-me-in-production-min-32-chars
-      PORT: '3001'
+      PORT: '15192'
       FRONTEND_URL: http://localhost:5173
     depends_on:
       postgres:

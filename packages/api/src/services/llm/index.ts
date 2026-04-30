@@ -1,3 +1,5 @@
 export * from './types.js'
 export * from './LLMService.js'
 export * from './PromptBuilder.js'
+export * from './GroqProvider.js'
+export * from './GeminiProvider.js'

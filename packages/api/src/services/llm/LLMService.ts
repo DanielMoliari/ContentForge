@@ -1,4 +1,6 @@
 import { AnthropicProvider } from './AnthropicProvider.js'
+import { GeminiProvider } from './GeminiProvider.js'
+import { GroqProvider } from './GroqProvider.js'
 import { OpenAIProvider } from './OpenAIProvider.js'
 import type { ILLMProvider, LLMRequest, LLMResponse } from './types.js'
 
@@ -14,23 +16,42 @@ function isRateLimitOrServiceError(err: unknown): boolean {
   return false
 }
 
+function buildProvider(name: string): ILLMProvider | null {
+  switch (name) {
+    case 'anthropic': {
+      const key = process.env['ANTHROPIC_API_KEY'] ?? ''
+      return key && key !== 'your_anthropic_api_key_here' ? new AnthropicProvider(key) : null
+    }
+    case 'openai': {
+      const key = process.env['OPENAI_API_KEY'] ?? ''
+      return key && key !== 'your_openai_api_key_here' ? new OpenAIProvider(key) : null
+    }
+    case 'groq': {
+      const key = process.env['GROQ_API_KEY'] ?? ''
+      return key ? new GroqProvider(key) : null
+    }
+    case 'gemini': {
+      const key = process.env['GEMINI_API_KEY'] ?? ''
+      return key ? new GeminiProvider(key) : null
+    }
+    default:
+      return null
+  }
+}
+
 export class LLMService {
   private readonly primary: ILLMProvider
   private readonly fallback: ILLMProvider | null
 
   constructor() {
-    const anthropicKey = process.env['ANTHROPIC_API_KEY'] ?? ''
-    const openaiKey = process.env['OPENAI_API_KEY'] ?? ''
+    const primaryName = (process.env['LLM_PRIMARY'] ?? 'anthropic').toLowerCase()
+    const fallbackName = (process.env['LLM_FALLBACK'] ?? 'none').toLowerCase()
 
-    if (anthropicKey) {
-      this.primary = new AnthropicProvider(anthropicKey)
-      this.fallback = openaiKey ? new OpenAIProvider(openaiKey) : null
-    } else if (openaiKey) {
-      this.primary = new OpenAIProvider(openaiKey)
-      this.fallback = null
-    } else {
-      throw new Error('No LLM provider configured: set ANTHROPIC_API_KEY or OPENAI_API_KEY')
-    }
+    const primary = buildProvider(primaryName)
+    if (!primary) throw new Error(`LLM_PRIMARY="${primaryName}" — key missing or invalid. Check your .env.`)
+
+    this.primary = primary
+    this.fallback = fallbackName !== 'none' ? buildProvider(fallbackName) : null
   }
 
   async generate(request: LLMRequest): Promise<LLMResponse> {
