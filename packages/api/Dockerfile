@@ -27,7 +27,7 @@ RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY packages/api/package.json ./packages/api/
 
-RUN pnpm install --frozen-lockfile --filter @contentforge/api --prod
+RUN pnpm install --frozen-lockfile --filter @contentforge/api
 
 COPY --from=base /app/packages/api/dist ./packages/api/dist
 COPY --from=base /app/packages/api/prisma ./packages/api/prisma

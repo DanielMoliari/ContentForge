@@ -56,7 +56,7 @@ services:
       redis:
         condition: service_healthy
     command: >
-      sh -c "/app/node_modules/.bin/prisma migrate deploy && node dist/index.js"
+      sh -c "pnpm exec prisma migrate deploy && node dist/index.js"
 
 volumes:
   postgres_data:
