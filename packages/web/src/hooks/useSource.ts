@@ -14,7 +14,12 @@ export function useSource(id: string | undefined) {
     refetchInterval: (query) => {
       const data = query.state.data
       if (!data) return false
-      if (data.status === 'READY' || data.status === 'FAILED') return false
+      if (data.status === 'FAILED') return false
+      const transformations = data.transformations ?? []
+      const allSettled =
+        transformations.length > 0 &&
+        transformations.every((t) => t.status === 'DONE' || t.status === 'FAILED')
+      if (data.status === 'READY' && allSettled) return false
       return 2000
     },
   })

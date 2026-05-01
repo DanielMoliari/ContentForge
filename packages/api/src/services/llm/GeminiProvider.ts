@@ -12,7 +12,7 @@ export class GeminiProvider implements ILLMProvider {
     if (!apiKey) throw new Error('GEMINI_API_KEY not configured')
     this.client = new OpenAI({
       apiKey,
-      baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
+      baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     })
     this.model = process.env['GEMINI_MODEL'] ?? 'gemini-1.5-flash'
   }

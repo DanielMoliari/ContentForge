@@ -132,7 +132,7 @@ export function startTransformationWorker() {
         throw err
       }
     },
-    { connection: getQueueConnection(), concurrency: 5 },
+    { connection: getQueueConnection(), concurrency: 2 },
   )
 
   worker.on('failed', (job, err) => {
