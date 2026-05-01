@@ -81,7 +81,7 @@ export default function TemplatesPage() {
     }
   }
 
-  const list = templates ?? []
+  const list = Array.isArray(templates) ? templates : []
 
   return (
     <div className="space-y-6">
