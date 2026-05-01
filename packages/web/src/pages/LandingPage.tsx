@@ -336,7 +336,7 @@ function FeaturesSection() {
     {
       icon: '⚡',
       title: 'Two AI providers',
-      desc: 'Anthropic Claude primary with OpenAI fallback. Best quality, no downtime.',
+      desc: 'Groq primary with Gemini fallback. Fast, free-tier friendly, no downtime.',
     },
   ]
 

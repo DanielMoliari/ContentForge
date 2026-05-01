@@ -35,8 +35,8 @@
 │                                                                     │
 │   extraction-queue    analysis-queue    generation-queue            │
 │   ┌─────────────┐     ┌─────────────┐  ┌────────────────────────┐  │
-│   │ YouTube     │     │ LLM Analysis│  │ AnthropicAdapter       │  │
-│   │ Article     │     │ (haiku)     │  │ OpenAIAdapter (fallbk) │  │
+│   │ YouTube     │     │ LLM Analysis│  │ GroqProvider           │  │
+│   │ Article     │     │ (llama 8b)  │  │ GeminiProvider (fallbk)│  │
 │   │ Twitter     │     └─────────────┘  └────────────────────────┘  │
 │   │ PlainText   │                                                   │
 │   └─────────────┘                                                   │
@@ -45,8 +45,8 @@
                            ▼
               ┌────────────────────────┐
               │   External APIs        │
-              │  Anthropic Claude API  │
-              │  OpenAI API            │
+              │  Groq API (LPU)        │
+              │  Google Gemini API     │
               │  YouTube Data API      │
               │  Twitter/X API v2      │
               └────────────────────────┘
@@ -114,8 +114,8 @@ interface LLMAdapter {
 }
 
 class LLMService {
-  private primary: LLMAdapter    // AnthropicAdapter
-  private fallback: LLMAdapter   // OpenAIAdapter
+  private primary: LLMAdapter    // GroqProvider
+  private fallback: LLMAdapter   // GeminiProvider
 
   async complete(request: CompletionRequest): Promise<CompletionResponse> {
     try {
@@ -130,15 +130,17 @@ class LLMService {
 }
 ```
 
-### AnthropicAdapter
-- Primary model: `claude-sonnet-4-5` (generation), `claude-haiku-3-5` (analysis)
-- Supports streaming via SSE
-- Tracks `input_tokens + output_tokens` per call → `UsageLog`
+### GroqProvider
+- Primary model: `llama-3.1-8b-instant` (generation + analysis)
+- Uses the `openai` SDK with `baseURL: https://api.groq.com/openai/v1` (Groq exposes an OpenAI-compatible API)
+- Supports streaming via SSE — leverages Groq's LPU hardware for very low latency
+- Tracks `prompt_tokens + completion_tokens` per call → `UsageLog`
 
-### OpenAIAdapter
-- Fallback model: `gpt-4o-mini`
-- Same interface as AnthropicAdapter
-- Used only when Anthropic returns 429
+### GeminiProvider
+- Fallback model: `gemini-1.5-flash`
+- Uses the `openai` SDK with `baseURL: https://generativelanguage.googleapis.com/v1beta/openai`
+- Same `ILLMProvider` interface as GroqProvider
+- Used only when Groq returns 429
 
 ---
 
@@ -173,8 +175,8 @@ tokensUsed + estimatedCost > tokensLimit → reject with 429
 
 ### Per-API Rate Limits (enforced in adapters)
 
-- Anthropic: `p-limit` concurrency cap + exponential backoff on 429
-- OpenAI: same strategy
+- Groq: `p-limit` concurrency cap + exponential backoff on 429
+- Gemini: same strategy
 - YouTube: token bucket (15 req/15min)
 - Twitter: queued with minimum 1s spacing
 
@@ -231,8 +233,8 @@ packages/api/src/
 │   │   └── PlainTextExtractor.ts
 │   ├── llm/
 │   │   ├── LLMService.ts
-│   │   ├── AnthropicAdapter.ts
-│   │   └── OpenAIAdapter.ts
+│   │   ├── GroqProvider.ts
+│   │   └── GeminiProvider.ts
 │   └── prompts/
 │       ├── PromptRegistry.ts
 │       ├── formats/

@@ -667,7 +667,7 @@
   <div class="hero-meta">
     <div class="hero-chip"><span class="dot dot-green"></span>Fastify 4 + TypeScript strict</div>
     <div class="hero-chip"><span class="dot dot-blue"></span>BullMQ + Redis pipeline</div>
-    <div class="hero-chip"><span class="dot dot-amber"></span>Anthropic + OpenAI fallback</div>
+    <div class="hero-chip"><span class="dot dot-amber"></span>Groq + Google Gemini fallback</div>
     <div class="hero-chip"><span class="dot" style="background:var(--purple)"></span>React 18 + Vite 5 + SSE</div>
   </div>
 </div>
@@ -751,14 +751,14 @@
       <div class="flow-step-num">01</div>
       <div class="flow-content">
         <div class="flow-title">Análise antes de gerar</div>
-        <p class="flow-desc">Antes de criar qualquer output, o sistema passa o conteúdo por um LLM de análise (haiku — barato e rápido). Esse modelo identifica o tópico principal, pontos-chave, tom detectado e tipo de conteúdo. Esse contexto enriquece o prompt de geração — o resultado final tem <em>muito</em> mais coerência do que simplesmente pedir "transforme isso em LinkedIn post".</p>
+        <p class="flow-desc">Antes de criar qualquer output, o sistema passa o conteúdo por um LLM de análise (Llama 3.1 8B no Groq — gratuito e extremamente rápido por rodar em LPU). Esse modelo identifica o tópico principal, pontos-chave, tom detectado e tipo de conteúdo. Esse contexto enriquece o prompt de geração — o resultado final tem <em>muito</em> mais coerência do que simplesmente pedir "transforme isso em LinkedIn post".</p>
       </div>
     </div>
     <div class="flow-row">
       <div class="flow-step-num">02</div>
       <div class="flow-content">
         <div class="flow-title">Dual LLM com fallback automático</div>
-        <p class="flow-desc">Anthropic como provider primário (melhor qualidade para long-form), OpenAI como fallback automático em caso de 429 ou 503. O cliente jamais vê o erro — a geração continua com o fallback de forma transparente.</p>
+        <p class="flow-desc">Groq como provider primário (free-tier, latência ultra-baixa via LPU), Google Gemini como fallback automático (também free-tier) em caso de 429 ou 503. O cliente jamais vê o erro — a geração continua com o fallback de forma transparente.</p>
       </div>
     </div>
     <div class="flow-row">
@@ -1090,7 +1090,7 @@ const body = $('article, main, .content, #content, body').first().text()
       <div class="flow-step-num">3.4</div>
       <div class="flow-content">
         <div class="flow-title">LLMService.generate() — com fallback</div>
-        <p class="flow-desc">Chama Anthropic (sonnet) como primary. Se receber 429 ou 503, automaticamente chama OpenAI (gpt-4o-mini) como fallback. O response inclui tokens usados (input + output) e o model name — usados para billing e debugging.</p>
+        <p class="flow-desc">Chama Groq (llama-3.1-8b-instant) como primary. Se receber 429 ou 503, automaticamente chama Google Gemini (gemini-1.5-flash) como fallback. O response inclui tokens usados (prompt + completion) e o model name — usados para billing e debugging.</p>
       </div>
     </div>
     <div class="flow-row">
@@ -1178,24 +1178,24 @@ const body = $('article, main, .content, #content, body').first().text()
     </div>
   </div>
 
-  <h3>Anthropic vs OpenAI vs Ollama (local)</h3>
+  <h3>Groq vs Google Gemini vs Ollama (local)</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Provider</th><th>Modelo</th><th>Qualidade long-form</th><th>Custo</th><th>Latência</th><th>Uso aqui</th></tr></thead>
       <tbody>
         <tr>
-          <td><strong>Anthropic</strong></td>
-          <td>claude-sonnet-4-5<br><small>claude-haiku-3-5</small></td>
-          <td><span class="tag tag-green">Excelente</span></td>
-          <td>Médio (sonnet)<br>Baixo (haiku)</td>
-          <td>~2-4s first token</td>
+          <td><strong>Groq</strong></td>
+          <td>llama-3.1-8b-instant</td>
+          <td><span class="tag tag-blue">Boa</span></td>
+          <td>Free-tier</td>
+          <td>~200-500ms first token (LPU)</td>
           <td><span class="tag tag-amber">Primary</span></td>
         </tr>
         <tr>
-          <td><strong>OpenAI</strong></td>
-          <td>gpt-4o-mini</td>
+          <td><strong>Google Gemini</strong></td>
+          <td>gemini-1.5-flash</td>
           <td><span class="tag tag-blue">Boa</span></td>
-          <td>Muito baixo</td>
+          <td>Free-tier</td>
           <td>~1-2s first token</td>
           <td><span class="tag tag-blue">Fallback</span></td>
         </tr>
@@ -1210,7 +1210,7 @@ const body = $('article, main, .content, #content, body').first().text()
       </tbody>
     </table>
   </div>
-  <p><strong>Por que Adapter Pattern para LLM?</strong> A interface <code>ILLMProvider</code> com métodos <code>generate()</code>, <code>generateStream()</code> e <code>estimateTokens()</code> desacopla o negócio do provider. Trocar de Anthropic para Google Gemini no futuro é implementar uma classe nova — zero mudança no worker ou no PromptBuilder.</p>
+  <p><strong>Por que Adapter Pattern para LLM?</strong> A interface <code>ILLMProvider</code> com métodos <code>generate()</code>, <code>generateStream()</code> e <code>estimateTokens()</code> desacopla o negócio do provider. Mesmo que Groq e Gemini exponham APIs OpenAI-compatible (usadas via SDK <code>openai</code> com <code>baseURL</code> distintos), os providers ainda diferem em rate-limits, model names e quirks — adicionar um provider novo (Ollama local, ou um pago no futuro) é implementar uma classe nova com zero mudança no worker ou no PromptBuilder.</p>
 
   <h3>React + Vite vs Next.js</h3>
   <div class="compare-grid">
@@ -1407,7 +1407,7 @@ OUTPUT FORMAT: Use "--- SLIDE N ---" as separator. Title on first line, content 
 
   <h3>Por que Streaming Melhora a UX</h3>
   <p>Com geração batch (sem streaming), o usuário veria uma tela em branco por 5-10 segundos, depois o conteúdo aparece todo de uma vez. Com streaming, o primeiro token aparece em 200-400ms e o texto cresce progressivamente — a percepção de velocidade é radicalmente diferente.</p>
-  <p>O ContentForge implementa streaming no <code>AnthropicProvider.generateStream()</code> via async generator. O worker atual usa <code>generate()</code> (não streaming) porque o resultado é salvo no banco — mas o infrastructure está pronta para streaming futuro via SSE diretamente.</p>
+  <p>O ContentForge implementa streaming no <code>GroqProvider.generateStream()</code> via async generator. O worker atual usa <code>generate()</code> (não streaming) porque o resultado é salvo no banco — mas o infrastructure está pronta para streaming futuro via SSE diretamente.</p>
 
   <h3>Exemplo Completo: Input → Prompt → Output</h3>
   <div class="code-block">
@@ -1733,8 +1733,8 @@ await redis.setex('demo:index', 604800, JSON.stringify(slugs))</code></pre>
 <span class="tree-dir">services/</span>
   <span class="tree-dir">├── llm/</span>
   <span class="tree-key">│   ├── types.ts</span>         <span class="tree-note">ILLMProvider interface</span>
-  <span class="tree-key">│   ├── AnthropicProvider.ts</span> <span class="tree-note">primary, streaming</span>
-  <span class="tree-key">│   ├── OpenAIProvider.ts</span>   <span class="tree-note">fallback on 429/503</span>
+  <span class="tree-key">│   ├── GroqProvider.ts</span>     <span class="tree-note">primary, streaming, OpenAI-compatible</span>
+  <span class="tree-key">│   ├── GeminiProvider.ts</span>   <span class="tree-note">fallback on 429/503</span>
   <span class="tree-key">│   ├── LLMService.ts</span>       <span class="tree-note">singleton, fallback logic</span>
   <span class="tree-key">│   ├── PromptBuilder.ts</span>    <span class="tree-note">5 format prompts × 4 tone modifiers</span>
   <span class="tree-key">│   └── index.ts</span>            <span class="tree-note">re-exports</span>
@@ -1893,7 +1893,7 @@ resolve(input: ExtractionInput): IContentExtractor {
       <span class="pattern-badge tag tag-blue">Adapter Pattern</span>
       <span class="pattern-name">LLM Providers</span>
     </div>
-    <p>Anthropic e OpenAI têm SDKs completamente diferentes — chamadas diferentes, response shapes diferentes, token counting diferente. O Adapter Pattern cria uma interface comum (<code>ILLMProvider</code>) que abstrai essas diferenças. O <code>LLMService</code> e os workers interagem apenas com a interface, nunca com os SDKs diretamente.</p>
+    <p>Groq e Google Gemini expõem APIs OpenAI-compatible — então ambos usam o SDK <code>openai</code> sob o capô, com <code>baseURL</code> distintos (<code>https://api.groq.com/openai/v1</code> e <code>https://generativelanguage.googleapis.com/v1beta/openai</code>). Mesmo assim, eles diferem em rate-limits, model names e response quirks. O Adapter Pattern cria uma interface comum (<code>ILLMProvider</code>) que abstrai essas diferenças. O <code>LLMService</code> e os workers interagem apenas com a interface, nunca com os SDKs diretamente.</p>
     <div class="code-block">
       <div class="code-header">
         <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>Adapter Pattern — interface comum para providers diferentes</div>
@@ -1907,19 +1907,8 @@ interface ILLMProvider {
   estimateTokens(text: string): number
 }
 
-// AnthropicProvider adapta o SDK da Anthropic para essa interface:
-async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
-  const response = await this.client.messages.create({ model: this.model, ... })
-  return {
-    content: response.content.filter(b =&gt; b.type === 'text').map(b =&gt; b.text).join(''),
-    inputTokens: response.usage.input_tokens,
-    outputTokens: response.usage.output_tokens,
-    model: response.model,
-    provider: 'anthropic',
-  }
-}
-
-// OpenAIProvider adapta o SDK da OpenAI para a mesma interface:
+// GroqProvider usa o SDK `openai` apontando para o endpoint do Groq:
+// new OpenAI({ apiKey: GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
 async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
   const response = await this.client.chat.completions.create({ model: this.model, ... })
   return {
@@ -1927,7 +1916,20 @@ async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
     inputTokens: response.usage?.prompt_tokens ?? 0,
     outputTokens: response.usage?.completion_tokens ?? 0,
     model: response.model,
-    provider: 'openai',
+    provider: 'groq',
+  }
+}
+
+// GeminiProvider usa o mesmo SDK `openai` apontando para o endpoint do Gemini:
+// new OpenAI({ apiKey: GEMINI_API_KEY, baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai' })
+async generate(request: LLMRequest): Promise&lt;LLMResponse&gt; {
+  const response = await this.client.chat.completions.create({ model: this.model, ... })
+  return {
+    content: response.choices[0]?.message?.content ?? '',
+    inputTokens: response.usage?.prompt_tokens ?? 0,
+    outputTokens: response.usage?.completion_tokens ?? 0,
+    model: response.model,
+    provider: 'gemini',
   }
 }</code></pre>
     </div>
@@ -2066,26 +2068,24 @@ export async function verifyPassword(password: string, hash: string): Promise&lt
   </div>
 
   <h3>2 — Streaming com AsyncGenerator</h3>
-  <p>O Anthropic SDK usa um stream event-based. O <code>generateStream</code> do AnthropicProvider usa <code>async generator</code> para expor os tokens incrementalmente — o consumer faz <code>yield* provider.generateStream()</code> e recebe cada token conforme chega.</p>
+  <p>O SDK <code>openai</code> (usado tanto para Groq quanto para Gemini) expõe streaming via <code>stream: true</code> nas chat completions. O <code>generateStream</code> do GroqProvider usa <code>async generator</code> para expor os tokens incrementalmente — o consumer faz <code>yield* provider.generateStream()</code> e recebe cada chunk conforme chega.</p>
   <div class="code-block">
     <div class="code-header">
-      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>AnthropicProvider.ts — streaming</div>
+      <div class="code-filename"><div class="dot-row"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>GroqProvider.ts — streaming</div>
       <div class="code-lang">TypeScript</div>
     </div>
     <pre><code class="language-typescript">async *generateStream(request: LLMRequest): AsyncGenerator&lt;string&gt; {
-  const stream = this.client.messages.stream({
+  const stream = await this.client.chat.completions.create({
     model: this.model,
     max_tokens: request.maxTokens ?? 1024,
-    ...(request.systemPrompt &amp;&amp; { system: request.systemPrompt }),
     messages,
+    stream: true,
   })
 
-  for await (const event of stream) {
-    if (
-      event.type === 'content_block_delta' &amp;&amp;
-      event.delta.type === 'text_delta'
-    ) {
-      yield event.delta.text  // um token por vez
+  for await (const chunk of stream) {
+    const delta = chunk.choices[0]?.delta?.content
+    if (delta) {
+      yield delta  // um token por vez
     }
   }
 }</code></pre>

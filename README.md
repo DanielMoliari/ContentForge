@@ -157,9 +157,11 @@ docker compose exec api node -e "import('./dist/lib/seed-demo.js').then(m => m.s
 | `DATABASE_URL` | Yes | PostgreSQL connection string |
 | `REDIS_URL` | Yes | Redis connection string |
 | `JWT_SECRET` | Yes | JWT signing secret (min 32 chars) |
-| `ANTHROPIC_API_KEY` | No* | Anthropic API key |
-| `OPENAI_API_KEY` | No* | OpenAI API key |
-| `PORT` | No | API port (default: 3001) |
+| `GROQ_API_KEY` | No* | Groq API key (free tier) |
+| `GEMINI_API_KEY` | No* | Google Gemini API key (free tier) |
+| `LLM_PRIMARY` | No | `groq` or `gemini` (default: `groq`) |
+| `LLM_FALLBACK` | No | `groq`, `gemini`, or `none` (default: `gemini`) |
+| `PORT` | No | API port (default: 15192) |
 | `FRONTEND_URL` | No | Allowed CORS origin |
 
 *At least one LLM API key required for content generation. Demo mode works without any key.

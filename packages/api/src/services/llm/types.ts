@@ -13,12 +13,12 @@ export interface LLMResponse {
   inputTokens: number
   outputTokens: number
   model: string
-  provider: 'anthropic' | 'openai' | 'groq' | 'gemini'
+  provider: 'groq' | 'gemini'
 }
 
 export interface ILLMProvider {
   generate(request: LLMRequest): Promise<LLMResponse>
   generateStream(request: LLMRequest): AsyncGenerator<string>
   estimateTokens(text: string): number
-  readonly providerName: 'anthropic' | 'openai' | 'groq' | 'gemini'
+  readonly providerName: 'groq' | 'gemini'
 }

@@ -107,7 +107,7 @@ Uses a lightweight LLM call (fast model, ~200 tokens) to extract structured meta
 }
 ```
 
-**Model selection:** `claude-haiku-3-5` (fast + cheap for analysis)
+**Model selection:** `llama-3.1-8b-instant` (fast + cheap for analysis)
 
 ---
 
@@ -151,11 +151,11 @@ Full prompt templates → see [PROMPTS.md](./PROMPTS.md)
 
 ### Model Selection
 
-| Tier     | Model                 | Used for                        |
-|----------|-----------------------|---------------------------------|
-| Primary  | `claude-sonnet-4-5`   | All paid users                  |
-| Fallback | `gpt-4o-mini`         | If Anthropic rate-limited       |
-| Demo     | Pre-cached Redis      | Unauthenticated visitors        |
+| Tier     | Model                       | Used for                        |
+|----------|-----------------------------|---------------------------------|
+| Primary  | `llama-3.1-8b-instant`      | All users (free-tier, fast)     |
+| Fallback | `gemini-1.5-flash`          | If Groq rate-limited            |
+| Demo     | Pre-cached Redis            | Unauthenticated visitors        |
 
 ---
 

@@ -8,8 +8,8 @@ export default function SettingsPage() {
   const { user } = useAuth()
   const addToast = useToastStore((s) => s.add)
 
-  const anthropicKeyRef = useRef<HTMLInputElement>(null)
-  const openaiKeyRef = useRef<HTMLInputElement>(null)
+  const groqKeyRef = useRef<HTMLInputElement>(null)
+  const geminiKeyRef = useRef<HTMLInputElement>(null)
 
   const tokensUsed = user?.tokensUsed ?? 0
   const tokensLimit = user?.tokensLimit ?? 0
@@ -89,28 +89,28 @@ export default function SettingsPage() {
         <div className="card p-5">
           <form onSubmit={handleSaveKeys} className="space-y-4">
             <div>
-              <label className="input-label" htmlFor="settings-anthropic-key">
-                Anthropic API Key
+              <label className="input-label" htmlFor="settings-groq-key">
+                Groq API Key
               </label>
               <input
-                id="settings-anthropic-key"
-                ref={anthropicKeyRef}
+                id="settings-groq-key"
+                ref={groqKeyRef}
                 type="password"
                 className="input"
-                placeholder="sk-ant-..."
+                placeholder="gsk_..."
               />
             </div>
 
             <div>
-              <label className="input-label" htmlFor="settings-openai-key">
-                OpenAI API Key
+              <label className="input-label" htmlFor="settings-gemini-key">
+                Gemini API Key
               </label>
               <input
-                id="settings-openai-key"
-                ref={openaiKeyRef}
+                id="settings-gemini-key"
+                ref={geminiKeyRef}
                 type="password"
                 className="input"
-                placeholder="sk-..."
+                placeholder="AIza..."
               />
             </div>
 

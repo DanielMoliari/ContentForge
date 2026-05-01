@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -44,8 +42,6 @@ services:
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       LLM_PRIMARY: ${LLM_PRIMARY:-groq}
       LLM_FALLBACK: ${LLM_FALLBACK:-gemini}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

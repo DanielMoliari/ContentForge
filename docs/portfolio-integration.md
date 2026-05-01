@@ -25,7 +25,7 @@ Tudo que você precisa para registrar o ContentForge no portfólio: case study c
 **Body:**
 - A single 45-minute podcast episode could become: 5 LinkedIn posts, a 10-tweet thread, a newsletter section, a carousel, and a summary — but most creators never publish beyond the original format.
 - The bottleneck is not lack of content. It's the manual labor of reformatting: every platform has its own rules, length limits, hook style, and audience expectations.
-- Existing tools are either too expensive (Lately.ai starts at $49/mo, enterprise-only), too limited (Repurpose.io focuses on video clips, not text), or too generic (ChatGPT with a vague prompt produces mediocre results without structured format instructions).
+- Existing tools are either too expensive (Lately.ai starts at $49/mo, enterprise-only), too limited (Repurpose.io focuses on video clips, not text), or too generic (a generic chatbot with a vague prompt produces mediocre results without structured format instructions).
 
 **The gap:** no open-source, self-hostable, developer-friendly tool that produces genuinely good output — with custom prompt control, dual LLM fallback, and real-time progress feedback.
 
@@ -42,7 +42,7 @@ Content repurposing is I/O-heavy: network fetches for article extraction, LLM AP
 LLM generation takes 5–30 seconds per format. Handling this synchronously would block HTTP connections and offer no retry capability. BullMQ on Redis gave: async job queues with per-job state, exponential backoff retry (essential when LLMs return 429), concurrency control per queue (extraction: 3, transformation: 5), and visibility into job lifecycle via events — all with zero additional infrastructure since Redis was already required for SSE pub/sub.
 
 #### Why the Adapter Pattern for LLMs?
-Anthropic and OpenAI have completely different SDKs, response shapes, and token counting. Abstracting both behind a single `ILLMProvider` interface means the business logic (workers, prompt builder) is decoupled from the vendor. Swapping providers, adding a new one (Google Gemini, local Ollama), or adjusting the fallback strategy requires touching exactly one file. This also enabled transparent fallback: when Anthropic returns 429, the request silently retries on OpenAI — the user never sees an error.
+Groq and Gemini both happen to expose OpenAI-compatible APIs, but they still have different base URLs, model names, rate-limit semantics, and tokenization quirks. Abstracting both behind a single `ILLMProvider` interface means the business logic (workers, prompt builder) is decoupled from the vendor. Swapping providers, adding a new one (local Ollama, a future paid provider), or adjusting the fallback strategy requires touching exactly one file. This also enabled transparent fallback: when Groq returns 429, the request silently retries on Gemini — the user never sees an error.
 
 #### Why demo mode with Redis cache instead of on-demand generation?
 Generating demo content on every visitor request would cost real LLM tokens (~$0.01–0.03 per visit) and take 15–30 seconds — disqualifying for a first impression. Mocking the data would misrepresent quality. The solution: run the full pipeline once at deploy time with five curated inputs, store the outputs in Redis with a 7-day TTL, and serve them in under 5ms. Visitors see real LLM output quality, instantly, at zero per-visit cost.
@@ -73,7 +73,7 @@ Generating demo content on every visitor request would cost real LLM tokens (~$0
                                          │  Twitter / Text      │
                                          │                      │
                                          │  → ContentAnalyzer   │
-                                         │    (LLM haiku, 0.3°) │
+                                         │    (Llama 8b, 0.3°)  │
                                          └──────────┬───────────┘
                                                     │ dispatch N jobs
                                                     ▼
@@ -86,7 +86,7 @@ Generating demo content on every visitor request would cost real LLM tokens (~$0
                                           ▼         ▼         ▼
                                       LinkedIn  Twitter   Newsletter
                                       Worker    Worker    Worker
-                                      (sonnet)  (sonnet)  (sonnet)
+                                      (llama)   (llama)   (llama)
                                           │         │         │
                                           └────┬────┘         │
                                                │ ◀────────────┘
@@ -132,7 +132,7 @@ Generating demo content on every visitor request would cost real LLM tokens (~$0
 The first version of every format prompt was functional but mediocre. The LinkedIn prompt didn't specify hook style; the output opened with "I wanted to share..." every time. The Twitter prompt didn't enforce tweet length; tweets ran over 280 chars. Each prompt went through 4–6 revision cycles before producing consistently good output. The lesson: budget as much time for prompt iteration as for feature development.
 
 #### LLM costs in production are very real — measure from day one
-At $3/M tokens (Anthropic Sonnet), a full pipeline (5 formats + analysis) costs roughly $0.015–0.04 per run. That's cheap per run but scales linearly with users. The token limit system (50k FREE / 500k PRO) isn't arbitrary — it maps to the economics of each plan tier. If I'd built this without tracking, I'd have no insight into which formats are expensive, which users are outliers, or when to adjust pricing.
+Even on free-tier providers (Groq + Gemini), every account has hard rate limits — requests/min, tokens/min, tokens/day. A full pipeline (5 formats + analysis) burns roughly 4–8k tokens per run, and abusive usage can exhaust the daily quota fast. The token limit system (50k FREE / 500k PRO) isn't arbitrary — it maps to how much room each tier gets inside the upstream free quota. If I'd built this without tracking, I'd have no insight into which formats are expensive, which users are outliers, or when to graduate off the free tier.
 
 #### Demo mode is a product decision, not just a technical one
 Pre-computing demo content with real LLM output and serving it from Redis was more work than mocking. But it fundamentally changes the conversion funnel: visitors see actual quality, not a placeholder. The first meaningful insight came from watching someone interact with the demo — they spent 3 minutes reading the generated LinkedIn post before signing up. Mock data would have lost that moment.
@@ -160,7 +160,7 @@ Pre-computing demo content with real LLM output and serving it from Redis was mo
       "Fastify 4",
       "BullMQ + Redis",
       "Prisma + PostgreSQL",
-      "Anthropic + OpenAI (fallback)",
+      "Groq + Google Gemini (fallback)",
       "React 18 + Vite 5",
       "TanStack Query",
       "Server-Sent Events"
@@ -176,7 +176,7 @@ Pre-computing demo content with real LLM output and serving it from Redis was mo
       },
       {
         "decision": "Adapter Pattern para LLMs",
-        "reason": "Anthropic como provider primário, OpenAI como fallback automático. Trocar providers não afeta nenhum código de negócio."
+        "reason": "Groq como provider primário (LPU, latência baixa, free-tier), Google Gemini como fallback automático (também free-tier). Trocar providers não afeta nenhum código de negócio."
       },
       {
         "decision": "Demo mode com cache Redis",
@@ -209,7 +209,7 @@ Pre-computing demo content with real LLM output and serving it from Redis was mo
       "Fastify 4",
       "BullMQ + Redis",
       "Prisma + PostgreSQL",
-      "Anthropic + OpenAI (fallback)",
+      "Groq + Google Gemini (fallback)",
       "React 18 + Vite 5",
       "TanStack Query",
       "Server-Sent Events"
@@ -225,7 +225,7 @@ Pre-computing demo content with real LLM output and serving it from Redis was mo
       },
       {
         "decision": "Adapter Pattern for LLMs",
-        "reason": "Anthropic as primary, OpenAI as automatic fallback. Swapping providers — or adding new ones — requires touching exactly one file."
+        "reason": "Groq as primary (LPU-fast, free-tier), Google Gemini as automatic fallback (also free-tier). Swapping providers — or adding new ones — requires touching exactly one file."
       },
       {
         "decision": "Demo mode with Redis cache",
@@ -474,7 +474,7 @@ O que deve estar visível:
 - Tabela de usage log com entradas recentes
 - Colunas: Action, Tokens, Model, Date
 - Dados visíveis: `generate:LINKEDIN`, `generate:TWITTER`, etc.
-- Modelo visível: `claude-sonnet-4-5` ou `gpt-4o-mini`
+- Modelo visível: `llama-3.1-8b-instant` ou `gemini-1.5-flash`
 
 ---
 
@@ -500,7 +500,7 @@ O que deve estar visível:
 **Repositório:** github.com/seu-usuario/contentforge  
 **Demo live:** (quando deployar — Railway, Fly.io ou Render)  
 **Tech badge order sugerida:**
-TypeScript → Fastify → BullMQ → Redis → Prisma → PostgreSQL → React → Vite → Anthropic API → OpenAI API
+TypeScript → Fastify → BullMQ → Redis → Prisma → PostgreSQL → React → Vite → Groq API → Google Gemini API
 
 **Tags para SEO do portfólio:**
 `content automation`, `LLM pipeline`, `async job queue`, `BullMQ`, `Fastify`, `TypeScript`, `prompt engineering`, `SSE`, `content repurposing`
