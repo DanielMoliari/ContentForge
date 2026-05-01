@@ -1,13 +1,29 @@
-import type { FastifyInstance } from 'fastify'
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import IORedis from 'ioredis'
 
 import logger from '../lib/logger.js'
-import { authenticate } from '../plugins/auth.js'
+import type { JwtPayload } from '../types/index.js'
+
+async function authenticateSSE(
+  request: FastifyRequest<{ Querystring: { token?: string } }>,
+  reply: FastifyReply,
+): Promise<void> {
+  const queryToken = request.query.token
+  if (queryToken && !request.headers.authorization) {
+    request.headers.authorization = `Bearer ${queryToken}`
+  }
+  try {
+    const payload = await request.jwtVerify<JwtPayload>()
+    request.user = payload
+  } catch {
+    await reply.status(401).send({ error: 'Unauthorized', statusCode: 401 })
+  }
+}
 
 export default async function sseRoutes(fastify: FastifyInstance) {
-  fastify.get<{ Params: { id: string } }>(
+  fastify.get<{ Params: { id: string }; Querystring: { token?: string } }>(
     '/source/:id',
-    { preHandler: authenticate },
+    { preHandler: authenticateSSE },
     async (request, reply) => {
       const sourceId = request.params.id
       const log = logger.child({ sse: 'source', sourceId, userId: request.user.userId })

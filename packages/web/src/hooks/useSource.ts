@@ -13,7 +13,7 @@ export function useSource(id: string | undefined) {
     enabled: !!id,
     refetchInterval: (query) => {
       const data = query.state.data
-      if (!data) return false
+      if (!data) return 2000
       if (data.status === 'FAILED') return false
       const transformations = data.transformations ?? []
       const allSettled =
@@ -22,6 +22,7 @@ export function useSource(id: string | undefined) {
       if (data.status === 'READY' && allSettled) return false
       return 2000
     },
+    refetchIntervalInBackground: true,
   })
 }
 

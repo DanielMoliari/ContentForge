@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { clsx } from 'clsx'
 
 import { useSource } from '@/hooks/useSource'
+import { getToken } from '@/lib/auth'
 import { Spinner } from '@/components/ui/Spinner'
 import type { Source, TransformationFormat, TransformationStatus } from '@/types'
 
@@ -69,12 +71,28 @@ export function TransformProgress({ source, onComplete }: TransformProgressProps
   const { data: liveSource } = useSource(source.id)
   const current = liveSource ?? source
   const calledComplete = useRef(false)
+  const queryClient = useQueryClient()
 
   const transformations = current.transformations ?? []
   const total = transformations.length
   const doneCount = transformations.filter((t) => t.status === 'DONE').length
   const failedCount = transformations.filter((t) => t.status === 'FAILED').length
   const allSettled = total > 0 && doneCount + failedCount === total
+
+  useEffect(() => {
+    if (allSettled) return
+    const token = getToken()
+    if (!token) return
+    const url = `/api/sse/source/${source.id}?token=${encodeURIComponent(token)}`
+    const es = new EventSource(url)
+    es.onmessage = () => {
+      void queryClient.invalidateQueries({ queryKey: ['source', source.id] })
+    }
+    es.onerror = () => {
+      es.close()
+    }
+    return () => es.close()
+  }, [source.id, allSettled, queryClient])
 
   useEffect(() => {
     if (allSettled && !calledComplete.current) {
