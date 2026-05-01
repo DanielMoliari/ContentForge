@@ -14,7 +14,7 @@ export class GeminiProvider implements ILLMProvider {
       apiKey,
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     })
-    this.model = process.env['GEMINI_MODEL'] ?? 'gemini-1.5-flash'
+    this.model = process.env['GEMINI_MODEL'] ?? 'gemini-2.5-flash'
   }
 
   async generate(request: LLMRequest): Promise<LLMResponse> {
