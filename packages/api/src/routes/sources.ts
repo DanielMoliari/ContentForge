@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { ZodError } from 'zod'
 
+import logger from '../lib/logger.js'
 import { extractionQueue } from '../lib/queue.js'
 import prisma from '../lib/prisma.js'
 import { authenticate } from '../plugins/auth.js'
@@ -47,11 +48,23 @@ export default async function sourcesRoutes(
         },
       })
 
-      await extractionQueue.add(
+      logger.info({
+        sourceId: source.id,
+        userId: request.user.userId,
+        type: body.type,
+        url: body.url,
+        formats: body.formats,
+        tone: body.tone,
+        transformationCount: source.transformations.length,
+      }, '[sources] Source created, enqueueing extraction')
+
+      const job = await extractionQueue.add(
         'extract',
         { sourceId: source.id },
         { attempts: 3, backoff: { type: 'exponential', delay: 1000 } },
       )
+
+      logger.info({ sourceId: source.id, jobId: job.id }, '[sources] Extraction job enqueued')
 
       return reply.status(201).send(source)
     },

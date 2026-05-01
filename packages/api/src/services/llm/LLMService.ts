@@ -1,3 +1,4 @@
+import logger from '../../lib/logger.js'
 import { GeminiProvider } from './GeminiProvider.js'
 import { GroqProvider } from './GroqProvider.js'
 import type { ILLMProvider, LLMRequest, LLMResponse } from './types.js'
@@ -42,6 +43,10 @@ export class LLMService {
 
     this.primary = primary
     this.fallback = fallbackName !== 'none' ? buildProvider(fallbackName) : null
+    logger.info({
+      primary: this.primary.providerName,
+      fallback: this.fallback?.providerName ?? 'none',
+    }, '[llm] LLMService initialized')
   }
 
   async generate(request: LLMRequest): Promise<LLMResponse> {
@@ -49,8 +54,17 @@ export class LLMService {
       return await this.primary.generate(request)
     } catch (err) {
       if (this.fallback && isRateLimitOrServiceError(err)) {
+        logger.warn({
+          primary: this.primary.providerName,
+          fallback: this.fallback.providerName,
+          err: err instanceof Error ? err.message : err,
+        }, '[llm] Primary failed with rate-limit/service error, falling back')
         return await this.fallback.generate(request)
       }
+      logger.error({
+        primary: this.primary.providerName,
+        err: err instanceof Error ? err.message : err,
+      }, '[llm] Primary failed (not retriable on fallback)')
       throw err
     }
   }
@@ -60,6 +74,10 @@ export class LLMService {
       yield* this.primary.generateStream(request)
     } catch (err) {
       if (this.fallback && isRateLimitOrServiceError(err)) {
+        logger.warn({
+          primary: this.primary.providerName,
+          fallback: this.fallback.providerName,
+        }, '[llm] Stream failed on primary, restarting on fallback')
         yield* this.fallback.generateStream(request)
         return
       }

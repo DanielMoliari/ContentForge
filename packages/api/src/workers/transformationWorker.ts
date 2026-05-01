@@ -18,6 +18,8 @@ export function startTransformationWorker() {
     async (job: Job<TransformationJobData>) => {
       const { transformationId, sourceId, format, tone } = job.data
       const log = logger.child({ worker: 'transformation', transformationId, format, tone })
+      const tStart = Date.now()
+      log.info({ jobId: job.id, attempt: job.attemptsMade + 1 }, '[transformation] Job picked up')
 
       // 1. Marca como PROCESSING
       await prisma.transformation.update({
@@ -35,11 +37,14 @@ export function startTransformationWorker() {
         const user = await prisma.user.findUnique({ where: { id: source.userId } })
         if (!user) throw new Error('User not found')
         if (user.tokensUsed >= user.tokensLimit) {
+          log.warn({
+            tokensUsed: user.tokensUsed,
+            tokensLimit: user.tokensLimit,
+          }, '[transformation] Token limit exceeded')
           throw new Error('Token limit exceeded')
         }
 
         // 4. Constrói prompt e gera
-        log.info('Generating content')
         const builder = new PromptBuilder()
         const systemPrompt = builder.buildSystemPrompt(format, tone)
         const extracted = source.extractedContent as { body?: string }
@@ -51,12 +56,31 @@ export function startTransformationWorker() {
         )
 
         const llm = getLLMService()
+        const provider = llm.getProviderName()
+        log.info({
+          provider,
+          systemPromptChars: systemPrompt.length,
+          userMessageChars: userMessage.length,
+          maxTokens: getMaxTokens(format),
+        }, '[llm] Sending request to provider')
+
+        const tLLMStart = Date.now()
         const response = await llm.generate({
           messages: [{ role: 'user', content: userMessage }],
           systemPrompt,
           maxTokens: getMaxTokens(format),
           temperature: 0.7,
         })
+        const llmMs = Date.now() - tLLMStart
+        log.info({
+          provider: response.provider,
+          model: response.model,
+          inputTokens: response.inputTokens,
+          outputTokens: response.outputTokens,
+          totalTokens: response.inputTokens + response.outputTokens,
+          contentChars: response.content.length,
+          llmMs,
+        }, '[llm] Response received')
 
         // 5. Salva resultado
         await prisma.transformation.update({
@@ -87,10 +111,19 @@ export function startTransformationWorker() {
         })
 
         await publishTransformationUpdate(transformationId, 'DONE', response.content)
-        log.info({ tokensUsed: response.inputTokens + response.outputTokens }, 'Transformation complete')
+        log.info({
+          tokensUsed: response.inputTokens + response.outputTokens,
+          totalMs: Date.now() - tStart,
+          model: response.model,
+        }, '[transformation] DONE')
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Generation failed'
-        log.error({ err }, 'Transformation failed')
+        log.error({
+          err,
+          errorMessage,
+          attempt: job.attemptsMade + 1,
+          maxAttempts: job.opts.attempts,
+        }, '[transformation] FAILED')
         await prisma.transformation.update({
           where: { id: transformationId },
           data: { status: 'FAILED', errorMessage },
@@ -122,5 +155,9 @@ function getMaxTokens(format: string): number {
 
 async function publishTransformationUpdate(id: string, status: string, content?: string) {
   const { redis } = await import('../lib/redis.js')
-  await redis.publish('transformation:status', JSON.stringify({ transformationId: id, status, content, timestamp: Date.now() }))
+  const subscribers = await redis.publish(
+    'transformation:status',
+    JSON.stringify({ transformationId: id, status, content, timestamp: Date.now() }),
+  )
+  logger.debug({ transformationId: id, status, subscribers }, '[pubsub] transformation:status published')
 }

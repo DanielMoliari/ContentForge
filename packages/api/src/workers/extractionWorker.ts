@@ -27,7 +27,8 @@ export function startExtractionWorker() {
 
       try {
         // 3. Extrai conteúdo
-        log.info('Starting extraction')
+        log.info({ type: source.type, url: source.url }, '[extraction] Starting extraction')
+        const tExtractStart = Date.now()
         const factory = new ExtractorFactory()
         const extractionInput = {
           type: source.type as 'YOUTUBE' | 'ARTICLE' | 'TWITTER' | 'TEXT',
@@ -35,6 +36,12 @@ export function startExtractionWorker() {
           ...(source.rawContent !== null && { rawContent: source.rawContent }),
         }
         const extracted = await factory.extract(extractionInput)
+        const extractionMs = Date.now() - tExtractStart
+        log.info({
+          extractionMs,
+          bodyChars: extracted.body?.length ?? 0,
+          title: extracted.title,
+        }, '[extraction] Content extracted')
 
         // 4. Salva rawContent e extractedContent
         await prisma.source.update({
@@ -48,9 +55,17 @@ export function startExtractionWorker() {
         await publishStatusUpdate(sourceId, 'ANALYZING')
 
         // 5. Analisa conteúdo
-        log.info('Starting analysis')
+        log.info('[analysis] Starting analysis')
+        const tAnalysisStart = Date.now()
         const analyzer = new ContentAnalyzer()
         const analysis = await analyzer.analyze(extracted)
+        const analysisMs = Date.now() - tAnalysisStart
+        log.info({
+          analysisMs,
+          topics: Array.isArray((analysis as { topics?: unknown }).topics)
+            ? ((analysis as { topics?: unknown[] }).topics ?? []).length
+            : 0,
+        }, '[analysis] Analysis complete')
 
         await prisma.source.update({
           where: { id: sourceId },
@@ -67,7 +82,7 @@ export function startExtractionWorker() {
         })
 
         for (const t of transformations) {
-          await transformationQueue.add(
+          const tJob = await transformationQueue.add(
             'transform',
             {
               transformationId: t.id,
@@ -77,9 +92,18 @@ export function startExtractionWorker() {
             },
             { attempts: 3, backoff: { type: 'exponential', delay: 2000 } },
           )
+          log.info({
+            transformationId: t.id,
+            format: t.format,
+            tone: t.tone,
+            jobId: tJob.id,
+          }, '[extraction] Transformation job enqueued')
         }
 
-        log.info({ transformationCount: transformations.length }, 'Extraction complete, queued transformations')
+        log.info({
+          transformationCount: transformations.length,
+          totalMs: Date.now() - tExtractStart,
+        }, '[extraction] Pipeline stage 1 complete')
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Unknown error'
         log.error({ err }, 'Extraction failed')
@@ -103,5 +127,9 @@ export function startExtractionWorker() {
 
 async function publishStatusUpdate(sourceId: string, status: string, error?: string) {
   const { redis } = await import('../lib/redis.js')
-  await redis.publish('source:status', JSON.stringify({ sourceId, status, error, timestamp: Date.now() }))
+  const subscribers = await redis.publish(
+    'source:status',
+    JSON.stringify({ sourceId, status, error, timestamp: Date.now() }),
+  )
+  logger.debug({ sourceId, status, subscribers }, '[pubsub] source:status published')
 }
