@@ -23,8 +23,8 @@ export function useTemplates() {
   return useQuery<Template[]>({
     queryKey: ['templates'],
     queryFn: async () => {
-      const res = await api.get<Template[]>('/templates')
-      return res.data
+      const res = await api.get<{ data: Template[] }>('/templates')
+      return res.data.data
     },
   })
 }

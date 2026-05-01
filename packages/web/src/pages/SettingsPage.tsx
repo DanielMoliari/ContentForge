@@ -11,8 +11,10 @@ export default function SettingsPage() {
   const anthropicKeyRef = useRef<HTMLInputElement>(null)
   const openaiKeyRef = useRef<HTMLInputElement>(null)
 
+  const tokensUsed = user?.tokensUsed ?? 0
+  const tokensLimit = user?.tokensLimit ?? 0
   const usagePercent = user
-    ? Math.round((user.tokensUsed / Math.max(user.tokensLimit, 1)) * 100)
+    ? Math.round((tokensUsed / Math.max(tokensLimit, 1)) * 100)
     : 0
 
   function handleSaveProfile(e: React.FormEvent<HTMLFormElement>) {
@@ -143,7 +145,7 @@ export default function SettingsPage() {
           {user && (
             <>
               <p className="text-sm text-zinc-400">
-                {user.tokensUsed.toLocaleString()} / {user.tokensLimit.toLocaleString()} tokens used
+                {tokensUsed.toLocaleString()} / {tokensLimit.toLocaleString()} tokens used
               </p>
               <div className="h-2 rounded-full bg-zinc-800 overflow-hidden">
                 <div

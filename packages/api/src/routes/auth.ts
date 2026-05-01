@@ -50,6 +50,8 @@ export default async function authRoutes(
           email: true,
           name: true,
           plan: true,
+          tokensUsed: true,
+          tokensLimit: true,
         },
       })
 
@@ -83,6 +85,8 @@ export default async function authRoutes(
           email: true,
           name: true,
           plan: true,
+          tokensUsed: true,
+          tokensLimit: true,
           passwordHash: true,
         },
       })
